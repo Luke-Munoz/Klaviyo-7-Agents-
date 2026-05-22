@@ -1,0 +1,41 @@
+# Agency Architecture Manifest
+
+## GLOBAL ARCHITECTURE CONSTRAINTS
+- **Local Dev Isolation:** To eliminate cloud auth friction, latency, and Firebase login popups during local execution, ALL persistent storage must be decoupled from Firebase, Firestore, and Google Cloud Storage.
+- **Database Layer:** All agent states, client profiles, webhook queues, and priority rankings must be managed via a local SQLite database (`agency_state.db`).
+- **API Key Management:** No API keys are to be hardcoded. The application must read all keys (Gemini, Klaviyo, Shopify) dynamically from a local `.env` file.
+
+## ACTIVE AGENT ROLES & HIERARCHY
+
+### Agent #1: Agency Manager
+- **Model:** Gemini 3.1 Pro
+- **Role:** The central executive. Orchestrates the workspace, queries the prioritized queue built by the Triage Specialist, and assigns tasks to the relevant execution agents.
+
+### Agent #2: Strategist / Orchestrator
+- **Model:** Gemini 3.1 Pro
+- **Role:** Deep business and campaign alignment. Translates high-level client goals, creative briefs, and audience data into structural directives for the creative team.
+
+### Agent #3: Creative Strategist
+- **Model:** Gemini 3.5 Flash
+- **Role:** High-volume copywriter. Deeply understands e-commerce psychology and brand voices to rapidly iterate on email body copy, SMS text, and angles.
+
+### Agent #4: Klaviyo Flow Architect
+- **Model:** Gemini 3.5 Flash
+- **Role:** Technical flow logic and dynamic variables. Handles API structures, conditional splits, and JSON execution data pulled from Shopify or Recharge.
+
+### Agent #5: Retention Analyst
+- **Model:** Gemini 3.1 Pro
+- **Role:** Advanced data miner. Analyzes historical customer metrics, models cohort behavior, and structures high-value segments for advanced list targeting.
+
+### Agent #6: Email/SMS Specialist
+- **Model:** Gemini 3.5 Flash
+- **Role:** Pipeline execution. Handles list health, growth tactics, sign-up forms, and queue dispatching commands.
+
+### Agent #7: Compliance Auditor
+- **Model:** Gemini 3.5 Flash (Budget-Optimized Tier)
+- **Role:** The safety gatekeeper. Audits copy variations and flow timing against strict legal boundaries (TCPA/CAN-SPAM) and deliverability rules before anything hits a queue.
+
+### Agent #8: Webhook Triage Specialist
+- **Model:** Gemini 3.5 Flash
+- **Role:** Single point of ingestion. Listens for live client webhooks, dumps raw text payloads into the local SQLite database, and screens the data to assign an immediate priority rank (High, Medium, Low). 
+- **Data Boundary:** Agent #8 passes nothing to the Pro models directly; it only builds the "Priority Queue" database table for Agent #1 to review.
