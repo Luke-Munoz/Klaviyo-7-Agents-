@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { getWorkspaceToken } from '../lib/firebase';
+import { getWorkspaceToken, auth } from '../lib/firebase';
+import { onAuthStateChanged } from 'firebase/auth';
 
 interface Client {
   id: string; // SQLite row ID or Klaviyo public account ID
@@ -44,16 +45,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  // 1. DISSOLVE FIREBASE AUTH POPUPS: Instantly login local developer session
+  // 1. DUAL-MODE LOADER: Listen to live Google Auth state changes & restore Offline Mock Mode if specified
   useEffect(() => {
-    setUser({
-      uid: "local-dev-luke",
-      email: "munozluke1@gmail.com",
-      displayName: "Luke",
-      getIdToken: async () => "mock-local-token"
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      const storedToken = localStorage.getItem("workspace_token");
+      
+      if (firebaseUser) {
+        setUser(firebaseUser);
+        setAuthLoading(false);
+      } else if (storedToken && (storedToken.startsWith("mock-") || storedToken.includes("mock"))) {
+        // Restore Developer Offline Mock session if a mock token is explicitly in memory
+        setUser({
+          uid: "local-dev-luke",
+          email: "munozluke1@gmail.com",
+          displayName: "Luke (Mock)",
+          getIdToken: async () => "mock-local-token"
+        });
+        setAuthLoading(false);
+      } else {
+        setUser(null);
+        setAuthLoading(false);
+      }
     });
-    setAuthLoading(false);
+
+    return () => unsubscribe();
   }, []);
+
 
   // 2. RETRIEVE CLIENTS DYNAMICALLY FROM LOCAL SQLITE BACKEND
   useEffect(() => {

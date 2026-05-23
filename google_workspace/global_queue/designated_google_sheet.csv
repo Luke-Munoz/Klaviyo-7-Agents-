@@ -1,0 +1,4 @@
+Timestamp,Client Name,Agent Role,Action Type,Description,Metadata
+"2026-05-22T20:31:52.916Z","Global Queue","Webhook Triage Specialist","Webhook Ingestion","Received webhook payload from source: Klaviyo. Added to queue.","{""webhook_id"":3}"
+"2026-05-22T20:32:02.277Z","Global Queue","Webhook Triage Specialist","Webhook Ingestion","Received webhook payload from source: Klaviyo. Added to queue.","{""webhook_id"":4}"
+"2026-05-22T20:32:26.989Z","Global Queue","Webhook Triage Specialist","Webhook Ingestion","Received webhook payload from source: Klaviyo. Added to queue.","{""webhook_id"":5}"

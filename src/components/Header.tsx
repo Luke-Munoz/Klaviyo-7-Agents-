@@ -1,7 +1,7 @@
 import React from 'react';
-import { FileSpreadsheet, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { FileSpreadsheet, AlertTriangle, CheckCircle2, RefreshCw, UserCheck } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import { loginWithGoogle, logout } from '../lib/firebase';
+import { logout } from '../lib/firebase';
 
 interface HeaderProps {
   klaviyoStatus: boolean;
@@ -10,111 +10,149 @@ interface HeaderProps {
 
 export function Header({ klaviyoStatus, syncToSheets }: HeaderProps) {
   const { user, setUser, clients, selectedClientId, setSelectedClientId, workspaceToken, setWorkspaceToken } = useAppContext();
+  const [isSyncing, setIsSyncing] = React.useState(false);
 
-    const [isLoggingIn, setIsLoggingIn] = React.useState(false);
+  const handleLogout = async () => {
+    await logout();
+    setUser(null);
+    setWorkspaceToken(null);
+  };
 
-    const handleLogin = async () => {
-      try {
-        setIsLoggingIn(true);
-        const res = await loginWithGoogle();
-        if (res && res.result && res.result.user) {
-          setUser(res.result.user);
-          if (res.accessToken) {
-            setWorkspaceToken(res.accessToken);
-          }
-        }
-      } catch (err: any) {
-        if (err.code === 'auth/cancelled-popup-request' || err.code === 'auth/popup-closed-by-user') {
-          console.log('Login popup was closed by the user.');
-          return;
-        }
-        console.error("Login failed:", err);
-      } finally {
-        setIsLoggingIn(false);
-      }
-    };
+  const handleSync = async () => {
+    setIsSyncing(true);
+    await syncToSheets();
+    setTimeout(() => setIsSyncing(false), 2000);
+  };
 
-    const handleLogout = async () => {
-      await logout();
-      setUser(null);
-      setWorkspaceToken(null);
-    };
+  // Get user initials for avatar fallback
+  const getInitials = () => {
+    if (!user) return 'AD';
+    if (user.displayName) {
+      const parts = user.displayName.split(' ');
+      return parts.map((p: string) => p[0]).join('').substring(0, 2).toUpperCase();
+    }
+    return user.email ? user.email.substring(0, 2).toUpperCase() : 'U';
+  };
+
+  const isMock = workspaceToken?.startsWith("mock-") || workspaceToken?.includes("mock");
 
   return (
-    <header className="h-16 bg-slate-950 border-b border-slate-800 flex items-center justify-between px-6 shrink-0 z-50">
-      <div className="flex items-center gap-4">
-        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-blue-900/20">ASC</div>
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-bold text-lg tracking-tight text-white">ASCND DIGITAL</h1>
-          <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest hidden sm:block">Lifecycle Retention & Audit</p>
+    <header className="h-16 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800/60 flex items-center justify-between px-6 shrink-0 z-50 sticky top-0">
+      {/* Left Brand Area */}
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 bg-gradient-to-br from-brand-blue to-brand-whale rounded-xl flex items-center justify-center font-bold text-white text-sm shadow-md shadow-blue-500/10 triple-whale-glow select-none">
+          ASC
+        </div>
+        <div className="flex flex-col">
+          <h1 className="font-display font-extrabold text-sm tracking-tight text-white select-none">
+            ASCND DIGITAL
+          </h1>
+          <span className="text-[9px] text-slate-500 font-mono tracking-widest uppercase select-none hidden sm:block">
+            Lifecycle Command Center
+          </span>
         </div>
       </div>
       
+      {/* Right Control Area */}
       <div className="flex items-center gap-4">
-        {user ? (
+        {user && (
           <>
-            {/* Active Client Dropdown */}
-            {clients.length > 0 ? (
-              <select 
-                value={selectedClientId} 
-                onChange={e => setSelectedClientId(e.target.value)}
-                className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 outline-none"
-              >
-                {clients.map(c => (
-                  <option key={c.klaviyo_account_id} value={c.klaviyo_account_id}>
-                    {c.company_name}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <span className="text-xs text-slate-500 pr-2">No active clients</span>
-            )}
+            {/* Active Client Dropdown Selector */}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider hidden md:inline">Account:</span>
+              {clients.length > 0 ? (
+                <select 
+                  value={selectedClientId} 
+                  onChange={e => setSelectedClientId(e.target.value)}
+                  className="bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-slate-200 text-xs rounded-xl px-3 py-1.5 outline-none font-medium cursor-pointer transition-colors shadow-inner"
+                >
+                  {clients.map(c => (
+                    <option key={c.klaviyo_account_id} value={c.klaviyo_account_id}>
+                      {c.company_name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="text-xs text-slate-600 bg-neutral-900/50 border border-neutral-800 px-3 py-1.5 rounded-xl italic">No active clients</span>
+              )}
+            </div>
 
-            {/* Status indicators */}
-            {klaviyoStatus && workspaceToken ? (
-               <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-[10px] font-bold uppercase tracking-wider">
-                 <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                 Systems Live
-               </div>
-             ) : klaviyoStatus ? (
-               <div className="flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-wider">
-                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                 Klaviyo Connected
-               </div>
-             ) : workspaceToken ? (
-               <div className="flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-wider">
-                 <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                 Workspace Connected
-               </div>
-             ) : (
-               <div className="flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-500 text-[10px] font-bold uppercase tracking-wider">
-                 <AlertTriangle className="w-3 h-3" />
-                 Not Connected
-               </div>
-            )}
+            {/* Glowing System Integration Status Pills */}
+            <div className="flex items-center gap-2">
+              {klaviyoStatus && workspaceToken ? (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-brand-emerald text-[9px] font-bold uppercase tracking-wider font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse" />
+                  {isMock ? "Mock Connected" : "Core Live"}
+                </div>
+              ) : klaviyoStatus ? (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-whale/10 border border-brand-whale/20 rounded-full text-brand-whale text-[9px] font-bold uppercase tracking-wider font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-whale animate-pulse" />
+                  Klaviyo OK
+                </div>
+              ) : workspaceToken ? (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-blue/10 border border-brand-blue/20 rounded-full text-brand-blue text-[9px] font-bold uppercase tracking-wider font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse" />
+                  Workspace OK
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-500 text-[9px] font-bold uppercase tracking-wider font-mono">
+                  <AlertTriangle className="w-2.5 h-2.5" />
+                  Offline Sandbox
+                </div>
+              )}
+            </div>
             
+            {/* Action Buttons */}
+            <div className="h-6 w-[1px] bg-neutral-800" />
+
             <button 
-              onClick={syncToSheets}
-              className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold transition-colors border border-slate-700"
+              onClick={handleSync}
+              disabled={isSyncing || !workspaceToken}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 hover:bg-neutral-850 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 rounded-xl text-xs font-semibold transition-all border border-neutral-800 hover:border-neutral-700 shadow-sm cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
-              Sync to Sheets
+              <FileSpreadsheet className="w-3.5 h-3.5 text-brand-emerald" />
+              <span className="hidden sm:inline">Sync Ledger</span>
+              {isSyncing && <RefreshCw className="w-3 h-3 animate-spin text-slate-400" />}
             </button>
-            <button 
-              onClick={handleLogout}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold transition-colors border border-slate-700"
-            >
-              Sign Out
-            </button>
+
+            {/* Profile Avatar & Sign Out */}
+            <div className="flex items-center gap-3 pl-1 border-l border-neutral-800">
+              <div className="relative group">
+                {user.photoURL ? (
+                  <img 
+                    src={user.photoURL} 
+                    alt={user.displayName || 'User'} 
+                    className="w-8 h-8 rounded-xl border border-neutral-800 group-hover:border-neutral-700 transition-colors shadow-sm select-none"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-neutral-800 to-neutral-750 border border-neutral-700 flex items-center justify-center font-display font-bold text-white text-xs select-none shadow-sm">
+                    {getInitials()}
+                  </div>
+                )}
+                
+                {/* Active connection visual badge */}
+                <span className="absolute bottom-[-1px] right-[-1px] w-2.5 h-2.5 bg-brand-emerald border border-neutral-950 rounded-full flex items-center justify-center">
+                  <UserCheck className="w-1.5 h-1.5 text-white" style={{ strokeWidth: 3 }} />
+                </span>
+              </div>
+              
+              <div className="flex flex-col hidden lg:flex select-none">
+                <span className="text-xs font-semibold text-slate-200 leading-tight">
+                  {user.displayName || 'Luke'}
+                </span>
+                <span className="text-[9px] text-slate-500 font-mono truncate max-w-[120px]">
+                  {isMock ? 'Offline Developer' : user.email || 'munozluke1@gmail.com'}
+                </span>
+              </div>
+
+              <button 
+                onClick={handleLogout}
+                className="px-3 py-1.5 bg-neutral-900 hover:bg-red-950/20 text-slate-400 hover:text-red-400 rounded-xl text-xs font-semibold transition-all border border-neutral-800 hover:border-red-900/30 shadow-sm cursor-pointer"
+              >
+                Sign Out
+              </button>
+            </div>
           </>
-        ) : (
-          <button 
-            onClick={handleLogin}
-            disabled={isLoggingIn}
-            className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-bold transition-colors shadow-[0_0_15px_rgba(59,130,246,0.5)] disabled:opacity-50"
-          >
-            {isLoggingIn ? 'Signing in...' : 'Sign In with Google'}
-          </button>
         )}
       </div>
     </header>

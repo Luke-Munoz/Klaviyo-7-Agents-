@@ -25,10 +25,16 @@ function main() {
         klaviyo_account_id TEXT UNIQUE NOT NULL,
         company_name TEXT NOT NULL,
         encrypted_api_key TEXT NOT NULL,
+        shopify_shop_name TEXT,
+        encrypted_shopify_api_key TEXT,
         updated_at TEXT NOT NULL
       );
     `, (err) => {
       if (err) console.error("Error creating client_metadata:", err.message);
+      
+      // Safe column additions for existing installations
+      db.run("ALTER TABLE client_metadata ADD COLUMN shopify_shop_name TEXT", () => {});
+      db.run("ALTER TABLE client_metadata ADD COLUMN encrypted_shopify_api_key TEXT", () => {});
     });
 
     // 2. Create historical_agent_actions table
@@ -71,6 +77,23 @@ function main() {
       );
     `, (err) => {
       if (err) console.error("Error creating brand_guidelines:", err.message);
+    });
+
+    // 5. Create shopify_products table
+    db.run(`
+      CREATE TABLE IF NOT EXISTS shopify_products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client_id TEXT NOT NULL,
+        product_id TEXT UNIQUE,
+        title TEXT NOT NULL,
+        price REAL NOT NULL,
+        description TEXT,
+        category TEXT,
+        features TEXT,
+        updated_at TEXT NOT NULL
+      );
+    `, (err) => {
+      if (err) console.error("Error creating shopify_products:", err.message);
     });
   });
 

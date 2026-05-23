@@ -1,0 +1,2 @@
+Timestamp,Client Name,Agent Role,Action Type,Description,Metadata
+"2026-05-22T22:02:46.084Z","ASCND Digital","Agency Manager","Agent Chat Action","User queried Agency Manager in mock mode. Msg snippet: ""Hello, can you help me with our coffee campaign?..."". Agent responded via mock compiler.","{""client_id"":""SnmUzK"",""reply_length"":1028,""mode"":""developer_mock""}"

@@ -122,7 +122,7 @@ def local_rule_based_triage(payload_str, source):
     payload_lower = payload_str.lower()
     
     # 1. Quiet Hours / Schedule check
-    if "quiet_hours" in payload_lower or "tcpa" in payload_lower:
+    if "quiet_hours" in payload_lower or "tcpa" in payload_lower or "quiet" in payload_lower or "hour" in payload_lower:
         priority = "High"
         keywords.append("tcpa_warning")
     
@@ -132,7 +132,7 @@ def local_rule_based_triage(payload_str, source):
         keywords.append("delivery_failure")
         
     # 3. Compliance alerts
-    if "stop" in payload_lower or "opt-out" in payload_lower or "optout" in payload_lower:
+    if "stop" in payload_lower or "opt-out" in payload_lower or "optout" in payload_lower or "opt out" in payload_lower or "unsubscribe" in payload_lower:
         keywords.append("compliance_optout")
         
     # 4. Brand guidelines violation
