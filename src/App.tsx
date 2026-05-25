@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   BarChart3, Settings, ShieldCheck, MailOpen, Activity, GitBranch, 
   RefreshCw, CheckCircle2, AlertTriangle, FileSpreadsheet, LockKeyhole,
-  LayoutDashboard, Users, MessageSquare
+  LayoutDashboard, Users, MessageSquare, FileText, FolderOpen
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -559,12 +559,15 @@ function AnalyticsTab({ workspaceToken, addLog, setActiveTab }: { workspaceToken
 // -------------------------------------------------------------
 function FlowStudioTab() {
   const { fetchKlaviyo } = useKlaviyoApi();
-  const { selectedClientId, clients } = useAppContext();
+  const { selectedClientId, clients, agentResults } = useAppContext();
   const [flows, setFlows] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
+
+  // Flow Staging Approvals URL with dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.flowDocUrl || (selectedClientId ? `https://docs.google.com/document/d/mock-file-id-flow_staging_approvals_${selectedClientId}/edit` : null);
 
   const fetchFlows = async () => {
     setLoading(true); setError('');
@@ -602,9 +605,23 @@ function FlowStudioTab() {
           <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">Flow Topology Studio</h2>
           <p className="text-sm text-slate-400">Visual node tree of active automated flows & triggers for {clientName || 'selected client'}.</p>
         </div>
-        <button onClick={fetchFlows} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors">
-          {loading ? 'Scanning...' : 'Extract Blueprints'}
-        </button>
+        
+        <div className="flex items-center gap-3">
+          {approvalsUrl && (
+            <a
+              href={approvalsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500/10 to-blue-600/10 hover:from-blue-500/20 hover:to-blue-600/20 border border-blue-500/20 hover:border-blue-500/30 text-blue-400 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+            >
+              <GitBranch className="w-4 h-4 shrink-0 text-blue-500" />
+              <span>Access Flow Staging Approvals Doc</span>
+            </a>
+          )}
+          <button onClick={fetchFlows} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer">
+            {loading ? 'Scanning...' : 'Extract Blueprints'}
+          </button>
+        </div>
       </div>
       
       {error && <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-xl text-sm">{error}</div>}
@@ -643,12 +660,15 @@ function FlowStudioTab() {
 // -------------------------------------------------------------
 function CampaignTab() {
   const { fetchKlaviyo } = useKlaviyoApi();
-  const { selectedClientId, clients } = useAppContext();
+  const { selectedClientId, clients, agentResults } = useAppContext();
   const [campaigns, setCampaigns] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
+
+  // Copywriting Approvals URL with dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.copyDocUrl || (selectedClientId ? `https://docs.google.com/document/d/mock-file-id-copywriting_approvals_${selectedClientId}/edit` : null);
 
   const fetchCampaigns = async () => {
     setLoading(true); setError('');
@@ -687,9 +707,23 @@ function CampaignTab() {
           <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">Campaign & Template Library</h2>
           <p className="text-sm text-slate-400">Creative Strategist hub for {clientName ? `${clientName}'s copy management` : 'copy management and sanitization'}.</p>
         </div>
-        <button onClick={fetchCampaigns} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors">
-          {loading ? 'Checking...' : 'Extract Copies'}
-        </button>
+        
+        <div className="flex items-center gap-3">
+          {approvalsUrl && (
+            <a
+              href={approvalsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 hover:from-emerald-500/20 hover:to-emerald-600/20 border border-emerald-500/20 hover:border-emerald-500/30 text-emerald-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+            >
+              <FileText className="w-4 h-4 shrink-0 text-emerald-500" />
+              <span>Access Copywriting Approvals Doc</span>
+            </a>
+          )}
+          <button onClick={fetchCampaigns} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer">
+            {loading ? 'Checking...' : 'Extract Copies'}
+          </button>
+        </div>
       </div>
 
       {error && <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-xl text-sm">{error}</div>}
@@ -741,12 +775,15 @@ function CampaignTab() {
 // -------------------------------------------------------------
 function GrowthTab() {
   const { fetchKlaviyo } = useKlaviyoApi();
-  const { selectedClientId, clients } = useAppContext();
+  const { selectedClientId, clients, agentResults } = useAppContext();
   const [lists, setLists] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
+
+  // Growth Approvals folder URL with dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.approvalsFolderUrl || (selectedClientId ? `https://drive.google.com/drive/folders/mock-folder-id-approvals_${selectedClientId}` : null);
 
   const fetchLists = async () => {
     setLoading(true); setError('');
@@ -775,9 +812,23 @@ function GrowthTab() {
           <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">List & Growth Health</h2>
           <p className="text-sm text-slate-400">Subscriber acquisition velocity and form drops for {clientName || 'selected client'}.</p>
         </div>
-        <button onClick={fetchLists} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors">
-          {loading ? 'Checking...' : 'Fetch List Volumes'}
-        </button>
+        
+        <div className="flex items-center gap-3">
+          {approvalsUrl && (
+            <a
+              href={approvalsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-500/10 to-teal-600/10 hover:from-teal-500/20 hover:to-teal-600/20 border border-teal-500/20 hover:border-teal-500/30 text-teal-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+            >
+              <FolderOpen className="w-4 h-4 shrink-0 text-teal-500" />
+              <span>Access Growth Approvals Folder</span>
+            </a>
+          )}
+          <button onClick={fetchLists} disabled={!selectedClientId} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-800 disabled:text-slate-500 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer">
+            {loading ? 'Checking...' : 'Fetch List Volumes'}
+          </button>
+        </div>
       </div>
 
        {error && <div className="p-4 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-xl text-sm">{error}</div>}
@@ -844,7 +895,7 @@ function GrowthTab() {
 // -------------------------------------------------------------
 function ComplianceTab() {
   const { fetchKlaviyo } = useKlaviyoApi();
-  const { selectedClientId, clients } = useAppContext();
+  const { selectedClientId, clients, agentResults } = useAppContext();
 
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
 
@@ -855,6 +906,9 @@ function ComplianceTab() {
   const [templateIdentifier, setTemplateIdentifier] = useState('SMS Template');
   const [hasScanned, setHasScanned] = useState(false);
   const [loadingScan, setLoadingScan] = useState(false);
+
+  // Compliance Approvals URL with dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.compDocUrl || (selectedClientId ? `https://docs.google.com/document/d/mock-file-id-compliance_approvals_${selectedClientId}/edit` : null);
 
   useEffect(() => {
     if (!selectedClientId) {
@@ -906,9 +960,23 @@ function ComplianceTab() {
           <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">Compliance Vault</h2>
           <p className="text-sm text-slate-400">Active alerts for TCPA, collisions, and opt-outs for {clientName || 'selected client'}.</p>
         </div>
-        <div className={cn("px-3 py-1 rounded-lg text-xs font-bold uppercase border flex items-center gap-2", clientName && activeFlagsCount > 0 ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20")}>
-          {clientName && activeFlagsCount > 0 ? <AlertTriangle className="w-4 h-4"/> : <CheckCircle2 className="w-4 h-4"/>} 
-          {clientName ? `${activeFlagsCount} Flags Active` : '0 Flags'}
+        
+        <div className="flex items-center gap-3">
+          {approvalsUrl && clientName && (
+            <a
+              href={approvalsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-500/10 to-rose-600/10 hover:from-rose-500/20 hover:to-rose-600/20 border border-rose-500/20 hover:border-rose-500/30 text-rose-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+            >
+              <ShieldCheck className="w-4 h-4 shrink-0 text-rose-500" />
+              <span>Access Compliance Approvals Doc</span>
+            </a>
+          )}
+          <div className={cn("px-3 py-1 rounded-lg text-xs font-bold uppercase border flex items-center gap-2", clientName && activeFlagsCount > 0 ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20")}>
+            {clientName && activeFlagsCount > 0 ? <AlertTriangle className="w-4 h-4"/> : <CheckCircle2 className="w-4 h-4"/>} 
+            {clientName ? `${activeFlagsCount} Flags Active` : '0 Flags'}
+          </div>
         </div>
       </div>
 
@@ -1239,8 +1307,11 @@ function SettingsTab({ klaviyoStatus, needsAuth, handleLogin, handleLogout }: an
 }
 
 function RetentionTab() {
-  const { clients, selectedClientId } = useAppContext();
+  const { clients, selectedClientId, agentResults } = useAppContext();
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
+
+  // Retention Approvals folder URL with dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.approvalsFolderUrl || (selectedClientId ? `https://drive.google.com/drive/folders/mock-folder-id-approvals_${selectedClientId}` : null);
 
   if (!clientName) {
     return (
@@ -1262,6 +1333,18 @@ function RetentionTab() {
             Dynamic customer modeling categorized by Lifetime Value (LTV) cohorts for {clientName}.
           </p>
         </div>
+
+        {approvalsUrl && (
+          <a
+            href={approvalsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 px-4.5 py-2.5 bg-gradient-to-r from-purple-500/10 to-purple-600/10 hover:from-purple-500/20 hover:to-purple-600/20 border border-purple-500/20 hover:border-purple-500/30 text-purple-400 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+          >
+            <FolderOpen className="w-4 h-4 shrink-0 text-purple-500" />
+            <span>Access Retention Approvals Folder</span>
+          </a>
+        )}
       </div>
 
       {/* Cohorts Distribution Stacked Bar Chart */}
@@ -1345,8 +1428,11 @@ function RetentionTab() {
 }
 
 function StrategyTab() {
-  const { clients, selectedClientId } = useAppContext();
+  const { clients, selectedClientId, agentResults } = useAppContext();
   const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
+
+  // Strategy Approvals URL with a dynamic mock fallback
+  const approvalsUrl = agentResults['Strategy']?.stratDocUrl || (selectedClientId ? `https://docs.google.com/document/d/mock-file-id-strategy_approvals_${selectedClientId}/edit` : null);
 
   if (!clientName) {
     return (
@@ -1388,6 +1474,18 @@ function StrategyTab() {
             Strategic campaign blueprints authored for {clientName}.
           </p>
         </div>
+        
+        {approvalsUrl && (
+          <a
+            href={approvalsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 px-4.5 py-2.5 bg-gradient-to-r from-amber-500/10 to-amber-600/10 hover:from-amber-500/20 hover:to-amber-600/20 border border-amber-500/20 hover:border-amber-500/30 text-amber-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+          >
+            <FileText className="w-4 h-4 shrink-0 text-amber-500" />
+            <span>Access Strategy Approvals Doc</span>
+          </a>
+        )}
       </div>
 
       {/* System Warning - Section 1.3 Compliance */}

@@ -19,11 +19,15 @@ const keyToStore = "pk_SnmUzK_28df7971633c0d3e166ff04ebb0ae99fdf".trim();
 const encryptedKey = encrypt(keyToStore);
 
 const db = new sqlite3.Database('agency_state.db');
-db.run("UPDATE client_metadata SET encrypted_api_key = ?, updated_at = ? WHERE id = 'SnmUzK'", [encryptedKey, new Date().toISOString()], (err) => {
-  if (err) {
-    console.error("Error updating key:", err);
-  } else {
-    console.log("Successfully updated API key for client SnmUzK using .env ENCRYPTION_KEY!");
-  }
-  db.close();
+
+db.serialize(() => {
+  db.run("UPDATE client_metadata SET encrypted_api_key = ?, updated_at = ?", [encryptedKey, new Date().toISOString()], (err) => {
+    if (err) {
+      console.error("Error updating key:", err);
+    } else {
+      console.log("Successfully updated ALL API keys in client_metadata using the current .env ENCRYPTION_KEY!");
+    }
+  });
 });
+
+db.close();
