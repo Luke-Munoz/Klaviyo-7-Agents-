@@ -1,50 +1,49 @@
-## Module 1: Authority Hero:
-- Photography description: Elegant shot of whole Ethiopian Yirgacheffe beans on a light stone surface, with soft side lighting highlighting their natural sheen.
-- Eyebrow Line: "EDITION ONE · ORIGIN & CRAFT"
-- Hero Headline: "The single-origin craft roasters keep at home."
-- Ingredient deck chips: "Jasmine notes · Organic Arabica · Single-Origin · Light Roast"
-- Dynamic Link + Meta: "SECURE THE EDITION -> $24 · 12oz bag, approx. 22 cups per bag"
+## Module 1: Authority Hero
+- Photography description: Close-up of freshly roasted coffee beans on a dark, textured surface, side lighting highlighting their sheen.
+- Eyebrow Line: EDITION ONE · ORIGIN & CRAFT
+- Hero Headline: The single-origin craft roasters keep at home.
+- Ingredient deck chips: Jasmine notes · Organic Arabica · Single-Origin · Light Roast
+- Dynamic Link + Meta: SHOP THE EDITION -> $24 · 12oz Bag · ~24 Servings
 
-## Module 2: Cost-per-use Math:
-- 3-column comparison band comparison: "ASCND Coffee Co. $1.10 per cup vs Premium Cafe Brew $4.50 per cup"
-- Centered supporting line: "Experience unparalleled freshness and flavor. Our whole beans, freshly ground and brewed, offer a superior experience and exceptional value, free from the compromises of pre-ground or cafe markups."
+## Module 2: Cost-per-use Math
+- 3-column comparison band: ASCND Coffee Co. $1.00 per cup vs. Premium Pod $2.25 per cup
+- Centered supporting line: The true value of exceptional coffee, without compromise.
 
-## Module 3: Duo Spotlight 1:
-- 2-column spotlight layout. Rich espresso accent color on left with a bag of Ethiopian Yirgacheffe, content stacked on right.
-- Eyebrow: "LIGHT ROAST · BRIGHT & FLORAL"
-- Headline: "Ethiopian Yirgacheffe Single-Origin"
-- Bean 1 line: "Jasmine aroma, bright blueberry undertones, and a crisp lemon-tea finish. Light roasted."
-- Bean 2 line: "Perfect for pour-over or a vibrant espresso shot, revealing its delicate complexities."
-- Meta: "ORGANIC ARABICA · SINGLE-ORIGIN"
-- CTA Button: "EXPLORE YIRGACHEFFE"
+## Module 3: Duo Spotlight 1
+- 2-column spotlight layout. Rich espresso accent color on left with coffee beans, content stacked on right.
+- Eyebrow: SINGLE-ORIGIN EXCELLENCE
+- Headline: Bright, Aromatic, Unforgettable.
+- Bean Profile: Ethiopian Yirgacheffe Single-Origin: Jasmine aroma, bright blueberry undertones, and a crisp lemon-tea finish. Light roasted.
+- Roast Profile: Light Roast · Organic Arabica · Single-Origin
+- Meta: 12oz Bag · $24
+- CTA Button: EXPLORE YIRGACHEFFE
 
-## Module 4: Duo Spotlight 2 (Flipped):
-- Content on left, Warm caramel accent color block on right with a bag of Guatemalan Antigua Reserve.
-- Eyebrow: "MEDIUM ROAST · BALANCED & SWEET"
-- Headline: "Guatemalan Antigua Reserve"
-- Bean 1 line: "Complex flavor profile featuring sweet cocoa nibs, spiced citrus, and a clean caramel finish."
-- Bean 2 line: "An exceptional choice for a balanced drip coffee or a nuanced French press."
-- Meta: "DIRECT TRADE · VOLCANO SOIL GROWN"
-- CTA Button: "DISCOVER ANTIGUA"
+## Module 4: Duo Spotlight 2 (Flipped)
+- Content on left, Warm caramel accent color block on right with coffee beans.
+- Eyebrow: DIRECT TRADE DISTINCTION
+- Headline: Complex, Balanced, Refined.
+- Bean Profile: Guatemalan Antigua Reserve: Complex flavor profile featuring sweet cocoa nibs, spiced citrus, and a clean caramel finish.
+- Roast Profile: Medium Roast · Direct Trade · Volcano Soil grown
+- Meta: 12oz Bag · $28
+- CTA Button: SECURE ANTIGUA RESERVE
 
-## Module 5: Active Complex Comparison:
+## Module 5: Active Complex Comparison
 - Full-width band with charcoal background and cream type.
-- Three rows pairing a recognized coffee concept on left with our matching feature on right, separated by "Same".
-  - "Single-Origin Purity" Same "ASCND's Organic Arabica"
-  - "Artisan Roasting" Same "ASCND's Light Roast Precision"
-  - "Ethical Sourcing" Same "ASCND's Direct Trade Commitment"
-- Small substantiation footer: "Our commitment to origin and craft ensures every bean delivers an authentic, uncompromised experience."
+- Row 1: Third Wave Roastery Philosophy | Same | Our Micro-Roast Precision
+- Row 2: Direct Trade Sourcing | Same | Our Ethical Partnerships
+- Row 3: Single-Origin Purity | Same | Our Varietal Integrity
+- Small substantiation footer: Experience the difference of meticulously sourced and roasted beans, crafted for peak flavor.
 
-## Module 6: Editorial Detail:
-- Two-column section, sand-tinted background. Dark macro photograph of coffee cherries or a coffee plant on left, content on right:
-- Eyebrow: "FROM THE ROASTERY"
-- Italic pull-quote headline: "_The journey from seed to cup is a testament to meticulous care and unparalleled terroir._"
-- Body copy: "At ASCND Coffee Co., we believe the true essence of coffee lies in its origin. Our single-origin selections are a celebration of unique microclimates and dedicated farming practices, bringing you a taste profile that is as distinct as the land it comes from. Each bean tells a story of elevation, soil, and tradition, carefully preserved through our precise roasting."
-- Underlined text link: "READ THE FULL STORY"
+## Module 6: Editorial Detail
+- Two-column section, sand-tinted background. Dark macro photograph of a coffee cherry on a branch on left, content on right.
+- Eyebrow: FROM THE ROASTER'S NOTEBOOK
+- Italic pull-quote headline: *The journey from seed to cup is a testament to nature's artistry and human dedication.*
+- Body copy: Every bean tells a story of its origin, the soil it grew in, and the hands that nurtured it. At ASCND Coffee Co., we honor this journey, ensuring each roast brings out the unique character of its terroir. Discover the subtle nuances that define truly exceptional coffee.
+- Underlined text link: READ THE FULL STORY
 
-## Module 7: Quiz Pivot:
-- Full-width cream section, centering stack:
-- Eyebrow: "MATCH YOUR PERFECT BREW"
-- Headline: "Find the roast built for what your palate craves."
-- Body: "Whether you prefer the bright notes of a light roast or the deep complexities of a medium, our curated selection has a profile designed for you. Discover your ideal coffee experience."
-- Button: "TAKE THE COFFEE QUIZ · 60 SECONDS"
+## Module 7: Quiz Pivot
+- Full-width cream section, centering stack.
+- Eyebrow: MATCH YOUR IDEAL BREW
+- Headline: Find the roast profile built for what your palate craves.
+- Body: Whether you prefer bright and floral or deep and earthy, our curated selection has a perfect match for your taste. Take our quick quiz to uncover your next favorite coffee.
+- Button: TAKE THE COFFEE QUIZ · 60 SECONDS

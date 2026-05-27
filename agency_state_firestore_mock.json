@@ -1,0 +1,44 @@
+{
+  "task_queue": {
+    "task_ftnwe3z14": {
+      "source": "Metric Polling Scout",
+      "warning_type": "AOV Drop Warning",
+      "description": "CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.",
+      "metrics": {
+        "bounce_rate": 0.024,
+        "aov": 98
+      },
+      "priority": "High",
+      "status": "completed",
+      "created_at": "2026-05-25T03:09:27.215Z",
+      "id": "task_ftnwe3z14",
+      "specialist_role": "Strategist",
+      "urgency_level": "High",
+      "strategic_brief": "### Strategic brief framework for Mock Agency Client\n- Metric Warning: CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.\n- Calculated VIP Branch Split: $162 (1.2x AOV)\n- Timing: Enforced TCPA Quiet Hours daylight window delay.",
+      "approved_at": "2026-05-25T03:09:28.654Z",
+      "flow_id": "brief_flow_93zxo07i4",
+      "template_id": "S3SaSB",
+      "completed_at": "2026-05-25T03:09:29.160Z"
+    },
+    "task_3num39p4f": {
+      "source": "Metric Polling Scout",
+      "warning_type": "AOV Drop Warning",
+      "description": "CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.",
+      "metrics": {
+        "bounce_rate": 0.024,
+        "aov": 98
+      },
+      "priority": "High",
+      "status": "completed",
+      "created_at": "2026-05-25T03:09:47.080Z",
+      "id": "task_3num39p4f",
+      "specialist_role": "Strategist",
+      "urgency_level": "High",
+      "strategic_brief": "### Strategic brief framework for Mock Agency Client\n- Metric Warning: CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.\n- Calculated VIP Branch Split: $162 (1.2x AOV)\n- Timing: Enforced TCPA Quiet Hours daylight window delay.",
+      "approved_at": "2026-05-25T03:09:48.645Z",
+      "flow_id": "brief_flow_v29el4y7d",
+      "template_id": "R8Wm5h",
+      "completed_at": "2026-05-25T03:09:49.123Z"
+    }
+  }
+}
