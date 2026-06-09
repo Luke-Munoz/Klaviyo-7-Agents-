@@ -1,49 +1,49 @@
 ## Module 1: Authority Hero
-- Photography description: A beautifully styled coffee ritual scene, with a freshly brewed cup, beans, and a brewing device, evoking calm and luxury.
-- Eyebrow Line: EDITION FOUR · EXPERIENCE & RITUAL
-- Hero Headline: Your coffee's peak flavor is fading in the bag. Ours is preserved.
-- Ingredient deck chips: Earthy aroma · Dark Chocolate notes · Wild Harvested · Dark Roast
-- Dynamic Link + Meta: SHOP THE EDITION -> $26 · 12oz Bag · ~24 Servings
+- Photography description: A beautifully set coffee table with a pour-over setup and a bag of ASCND coffee.
+- Eyebrow Line: "EDITION FOUR · EXPERIENCE & RITUAL"
+- Hero Headline: "Your mass-market coffee is losing flavor. Ours can't."
+- Ingredient deck chips: "Earthy aroma · Dark Chocolate notes · Wild Harvested · Dark Roast"
+- Dynamic Link + Meta: "INVEST IN THE EDITION -> $26 · 25 servings per bag"
 
 ## Module 2: Cost-per-use Math
-- 3-column comparison band: ASCND Coffee Co. $1.08 per cup vs. Premium Pod $2.25 per cup
-- Centered supporting line: The true value of exceptional coffee, without compromise.
+- 3-column comparison band: ASCND Coffee Co. $1.04 per cup vs Prestige Cafe $4.50 per cup
+- Centered supporting line: "Elevate your daily coffee ritual with superior quality and lasting freshness, for exceptional value."
 
 ## Module 3: Duo Spotlight 1
-- 2-column spotlight layout. Deep forest green accent color on left with coffee beans, content stacked on right.
-- Eyebrow: THE DAILY INDULGENCE
-- Headline: Rich Earthiness, Velvety Smooth.
-- Bean Profile: Sumatran Dark Forest Blend: Rich earthiness, deep dark chocolate notes, full velvety body and low acidity. Dark roasted.
-- Roast Profile: Dark Roast · Wild Harvested · Low Acidity
-- Meta: 12oz Bag · $26
-- CTA Button: EXPLORE SUMATRAN BLEND
+- 2-column spotlight layout. Rich espresso black accent color on left with coffee bag, content stacked on right.
+- Eyebrow: "DEEP & VELVETY"
+- Headline: "Crafting the perfect moment, one cup at a time."
+- Product 1 line: "**Sumatran Dark Forest Blend** - Rich earthiness, deep dark chocolate notes, full velvety body and low acidity. Dark roasted."
+- Product 2 line: "**Decaf Midnight Velvet** - Rich caramel and sweet almond notes · Medium-Dark Roast"
+- Meta: "Morning Ritual · Evening Indulgence"
+- CTA Button: "SECURE YOUR RITUAL"
 
 ## Module 4: Duo Spotlight 2 (Flipped)
-- Content on left, Soft charcoal accent color block on right with coffee beans.
-- Eyebrow: THE CALM MOMENT
-- Headline: Pure Decaf, Uncompromised Flavor.
-- Bean Profile: Decaf Midnight Velvet: Decaffeinated using 100% chemical-free Swiss Water process. Rich caramel and sweet almond notes.
-- Roast Profile: Medium-Dark Roast · Swiss Water Process · Chemical-Free
-- Meta: 12oz Bag · $25
-- CTA Button: SECURE DECAF VELVET
+- Content on left, Bright citrus yellow accent color block on right.
+- Eyebrow: "BRIGHT & INVIGORATING"
+- Headline: "Awaken your senses with vibrant, aromatic profiles."
+- Product 1 line: "**Ethiopian Yirgacheffe Single-Origin** - Jasmine aroma · Bright blueberry undertones · Light Roasted"
+- Product 2 line: "**Guatemalan Antigua Reserve** - Spiced citrus · Clean caramel finish · Medium Roast"
+- Meta: "Energizing Start · Refined Taste"
+- CTA Button: "EXPLORE MORNING BLENDS"
 
 ## Module 5: Active Complex Comparison
 - Full-width band with charcoal background and cream type.
-- Row 1: Freshness Preservation | Same | Our Airtight Packaging
-- Row 2: Optimal Storage | Same | Our Expert Recommendations
-- Row 3: Elevated Ritual | Same | Our Curated Experience
-- Small substantiation footer: Elevate your daily coffee ritual with beans designed for lasting freshness and peak enjoyment.
+- Row 1: "Stale Grocery Coffee" vs "Same" vs "Freshly Roasted & Delivered"
+- Row 2: "Inconsistent Brewing" vs "Same" vs "Optimized Roast Profiles"
+- Row 3: "Forgettable Experience" vs "Same" vs "Memorable Flavor Journey"
+- Small substantiation footer: "Verified proof of our commitment to an unparalleled coffee experience."
 
 ## Module 6: Editorial Detail
-- Two-column section, sand-tinted background. Dark macro photograph of a steaming cup of coffee with crema, suggesting freshness on left, content on right.
-- Eyebrow: FROM THE ROASTER'S NOTEBOOK
-- Italic pull-quote headline: *The true art of coffee lies not just in its making, but in the mindful moments it creates.*
-- Body copy: Your coffee ritual is more than just a drink; it's a moment of pause, a sensory journey. We believe in preserving the peak flavor of our beans from our roastery to your cup, ensuring every brew is as fresh and vibrant as intended. Discover how to truly savor your coffee.
-- Underlined text link: READ THE FULL STORY
+- Two-column section, sand-tinted background. Dark macro photograph of someone enjoying a cup of coffee by a window, serene on left, content on right.
+- Eyebrow: "FROM THE ROASTERY"
+- Italic pull-quote headline: *"More than a drink, it's a moment. Crafted for your daily pause."*
+- Body copy: "We believe that coffee is an integral part of life's daily rituals. Our mission is to provide you with beans that transform these moments into extraordinary experiences, full of flavor and intention."
+- Underlined text link: "DISCOVER OUR BREWING GUIDES"
 
 ## Module 7: Quiz Pivot
 - Full-width cream section, centering stack.
-- Eyebrow: MATCH YOUR IDEAL BREW
-- Headline: Find the roast profile built for what your palate craves.
-- Body: Whether you prefer bright and floral or deep and earthy, our curated selection has a perfect match for your taste. Take our quick quiz to uncover your next favorite coffee.
-- Button: TAKE THE COFFEE QUIZ · 60 SECONDS
+- Eyebrow: "MATCH YOUR IDEAL BREW"
+- Headline: "Find the blend built for what your palate craves."
+- Body: "Whether you prefer bright and floral or rich and earthy, our curated selection has a perfect match for your taste profile. Discover your your next favorite."
+- Button: "TAKE THE COFFEE QUIZ · 60 SECONDS"

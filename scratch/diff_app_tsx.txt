@@ -1,0 +1,851 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 1104145..92b6907 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
+ import { 
+   BarChart3, Settings, ShieldCheck, MailOpen, Activity, GitBranch, 
+   RefreshCw, CheckCircle2, AlertTriangle, FileSpreadsheet, LockKeyhole,
+-  LayoutDashboard, Users, MessageSquare, FileText, FolderOpen
++  LayoutDashboard, Users, MessageSquare, FileText, FolderOpen, BookOpen, Sparkles, Download, Copy
+ } from 'lucide-react';
+ import { clsx, type ClassValue } from 'clsx';
+ import { twMerge } from 'tailwind-merge';
+@@ -18,7 +18,7 @@ function cn(...inputs: ClassValue[]) {
+   return twMerge(clsx(inputs));
+ }
+ 
+-type TabId = 'analytics' | 'flow' | 'campaigns' | 'growth' | 'compliance' | 'settings' | 'strategy' | 'retention' | 'chat';
++type TabId = 'analytics' | 'flow' | 'campaigns' | 'growth' | 'compliance' | 'settings' | 'strategy' | 'retention' | 'chat' | 'knowledge';
+ 
+ export default function App() {
+   const [activeTab, setActiveTab] = useState<TabId>('analytics');
+@@ -105,6 +105,8 @@ export default function App() {
+         return <ComplianceTab />;
+       case 'chat':
+         return <AgentChatTab />;
++      case 'knowledge':
++        return <KnowledgeBaseTab />;
+       case 'settings':
+         return <SettingsTab 
+                   klaviyoStatus={klaviyoStatus} 
+@@ -217,6 +219,7 @@ export default function App() {
+             <SidebarButton id="chat" icon={<MessageSquare />} label="Agent Network Chat" activeTab={activeTab} onClick={setActiveTab} />
+             
+             <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest px-3.5 mt-8 mb-3 font-mono">System</div>
++            <SidebarButton id="knowledge" icon={<BookOpen />} label="Guidelines & Playbooks" activeTab={activeTab} onClick={setActiveTab} />
+             <SidebarButton id="settings" icon={<Settings />} label="Connection Settings" activeTab={activeTab} onClick={setActiveTab} />
+           </nav>
+ 
+@@ -907,6 +910,14 @@ function ComplianceTab() {
+   const [hasScanned, setHasScanned] = useState(false);
+   const [loadingScan, setLoadingScan] = useState(false);
+ 
++  // Sandbox State Variables
++  const [copyInput, setCopyInput] = useState('');
++  const [channelType, setChannelType] = useState<'SMS' | 'Email'>('SMS');
++  const [scheduledTime, setScheduledTime] = useState('14:30'); // default safe 2:30 PM
++  const [auditResult, setAuditResult] = useState<{ score: number; flags: any[]; inspected: boolean } | null>(null);
++  const [sanitizedCopy, setSanitizedCopy] = useState('');
++  const [copySuccess, setCopySuccess] = useState(false);
++
+   // Compliance Approvals URL with dynamic mock fallback
+   const approvalsUrl = agentResults['Strategy']?.compDocUrl || (selectedClientId ? `https://docs.google.com/document/d/mock-file-id-compliance_approvals_${selectedClientId}/edit` : null);
+ 
+@@ -951,92 +962,308 @@ function ComplianceTab() {
+     } catch(err) {}
+   };
+ 
++  const runCopyAudit = () => {
++    if (!copyInput.trim()) return;
++
++    const text = copyInput;
++    const flags: { type: 'error' | 'warning' | 'info'; title: string; desc: string; fixable: boolean }[] = [];
++
++    // 1. Deliverability Playbook Banned Words Check
++    const spamReplacements: { [key: string]: string } = {
++      'cheap': 'affordable / high-value / premium edition',
++      'buy': 'invest / secure / reserve',
++      'free gift': 'complimentary addition / bonus premium',
++      'guarantee': 'absolute assurance / verified proof',
++      'spam': 'high-frequency messaging / system alerts'
++    };
++
++    const textLower = text.toLowerCase();
++    Object.keys(spamReplacements).forEach(word => {
++      // Use boundary regex to check exact word match
++      const regex = new RegExp(`\\b${word}\\b`, 'i');
++      if (regex.test(textLower)) {
++        flags.push({
++          type: 'warning',
++          title: `Banned Deliverability Trigger: "${word}"`,
++          desc: `Avoid using "${word}" in customer-facing copy. Suggest replacing with: "${spamReplacements[word]}"`,
++          fixable: true
++        });
++      }
++    });
++
++    // 2. SMS Compliance Opt-Out Check
++    if (channelType === 'SMS') {
++      const hasOptOut = textLower.includes('stop') || textLower.includes('optout');
++      if (!hasOptOut) {
++        flags.push({
++          type: 'error',
++          title: 'Missing Opt-Out Instructions',
++          desc: 'SMS copy must contain explicit unsubscribe keywords (STOP or OPTOUT). Suggest appending "Reply STOP to opt out".',
++          fixable: true
++        });
++      }
++    }
++
++    // 3. SMS Quiet Hours Check (9 PM - 8 AM)
++    if (channelType === 'SMS' && scheduledTime) {
++      const [hourStr] = scheduledTime.split(':');
++      const hour = parseInt(hourStr || '0', 10);
++      const isQuietHours = hour >= 21 || hour < 8;
++      if (isQuietHours) {
++        flags.push({
++          type: 'error',
++          title: 'TCPA Quiet Hours Risk',
++          desc: `SMS scheduled at ${scheduledTime} violates TCPA local quiet hours (9:00 PM to 8:00 AM). Suggest shifting to 2:30 PM local standard time.`,
++          fixable: true
++        });
++      }
++    }
++
++    // Calculate score (out of 100)
++    let score = 100;
++    flags.forEach(f => {
++      if (f.type === 'error') score -= 35;
++      if (f.type === 'warning') score -= 15;
++    });
++    score = Math.max(score, 0);
++
++    setAuditResult({
++      score,
++      flags,
++      inspected: true
++    });
++    setSanitizedCopy('');
++  };
++
++  const handleAutoSanitize = () => {
++    if (!copyInput) return;
++
++    let refinedText = copyInput;
++
++    // 1. Auto-sanitize forbidden words
++    const spamReplacements: { [key: string]: string } = {
++      'cheap': 'affordable',
++      'buy': 'invest',
++      'free gift': 'complimentary addition',
++      'guarantee': 'absolute assurance',
++      'spam': 'high-frequency messaging'
++    };
++
++    Object.keys(spamReplacements).forEach(word => {
++      const regex = new RegExp(`\\b${word}\\b`, 'gi');
++      refinedText = refinedText.replace(regex, (match) => {
++        const isUpper = match === match.toUpperCase();
++        const isCapitalized = match[0] === match[0].toUpperCase();
++        let rep = spamReplacements[word];
++        if (isUpper) return rep.toUpperCase();
++        if (isCapitalized) return rep[0].toUpperCase() + rep.slice(1);
++        return rep;
++      });
++    });
++
++    // 2. Auto-inject opt-out instructions for SMS
++    if (channelType === 'SMS') {
++      const lower = refinedText.toLowerCase();
++      const hasOptOut = lower.includes('stop') || lower.includes('optout');
++      if (!hasOptOut) {
++        if (refinedText.endsWith('.')) {
++          refinedText = refinedText.trim() + ' Reply STOP to opt out.';
++        } else {
++          refinedText = refinedText.trim() + '. Reply STOP to opt out.';
++        }
++      }
++    }
++
++    // 3. Shift quiet hours schedule if applicable
++    const [hourStr] = scheduledTime.split(':');
++    const hour = parseInt(hourStr || '0', 10);
++    const isQuietHours = hour >= 21 || hour < 8;
++    if (isQuietHours) {
++      setScheduledTime('14:30'); // shift to safe standard
++    }
++
++    setSanitizedCopy(refinedText);
++    
++    // Reset audit details to 100/100 success
++    setAuditResult(prev => prev ? {
++      ...prev,
++      score: 100,
++      flags: []
++    } : null);
++  };
++
++  const copyToClipboard = () => {
++    if (!sanitizedCopy) return;
++    navigator.clipboard.writeText(sanitizedCopy);
++    setCopySuccess(true);
++    setTimeout(() => setCopySuccess(false), 2000);
++  };
++
+   const activeFlagsCount = (resolvedTiming ? 0 : 1) + (resolvedStop ? 0 : 1);
+ 
+   return (
+-    <div className="p-8 h-full flex flex-col gap-6">
+-      <div className="flex justify-between items-end">
++    <div className="p-8 h-full flex flex-col gap-6 overflow-y-auto pb-24 hide-scrollbar sophisticated-gradient">
++      <div className="flex justify-between items-end shrink-0">
+         <div>
+-          <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">Compliance Vault</h2>
+-          <p className="text-sm text-slate-400">Active alerts for TCPA, collisions, and opt-outs for {clientName || 'selected client'}.</p>
++          <h2 className="text-2xl font-display font-extrabold tracking-tight text-white mb-1">Compliance & Deliverability Vault</h2>
++          <p className="text-xs text-slate-450 font-medium">Verify live sequences and run ad-hoc copywriting compliance audits matching agency playbooks.</p>
+         </div>
+         
+-        <div className="flex items-center gap-3">
++        <div className="flex items-center gap-3 select-none">
+           {approvalsUrl && clientName && (
+             <a
+               href={approvalsUrl}
+               target="_blank"
+               rel="noreferrer"
+-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-500/10 to-rose-600/10 hover:from-rose-500/20 hover:to-rose-600/20 border border-rose-500/20 hover:border-rose-500/30 text-rose-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
++              className="flex items-center gap-2 px-4.5 py-2.5 bg-gradient-to-r from-rose-500/10 to-rose-600/10 hover:from-rose-500/20 hover:to-rose-600/20 border border-rose-500/20 hover:border-rose-500/30 text-rose-450 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.01]"
+             >
+               <ShieldCheck className="w-4 h-4 shrink-0 text-rose-500" />
+               <span>Access Compliance Approvals Doc</span>
+             </a>
+           )}
+-          <div className={cn("px-3 py-1 rounded-lg text-xs font-bold uppercase border flex items-center gap-2", clientName && activeFlagsCount > 0 ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20")}>
+-            {clientName && activeFlagsCount > 0 ? <AlertTriangle className="w-4 h-4"/> : <CheckCircle2 className="w-4 h-4"/>} 
+-            {clientName ? `${activeFlagsCount} Flags Active` : '0 Flags'}
++          <div className={cn("px-3 py-1.5 rounded-xl text-xs font-bold uppercase border flex items-center gap-2 transition-all", clientName && activeFlagsCount > 0 ? "bg-amber-500/10 text-amber-550 border-amber-500/20 shadow-sm shadow-amber-500/5" : "bg-emerald-500/10 text-emerald-450 border-emerald-500/20 shadow-sm shadow-emerald-500/5")}>
++            {clientName && activeFlagsCount > 0 ? <AlertTriangle className="w-4 h-4 text-amber-500"/> : <CheckCircle2 className="w-4 h-4 text-emerald-400"/>} 
++            {clientName ? `${activeFlagsCount} Integrations Flags` : '0 Flags'}
+           </div>
+         </div>
+       </div>
+ 
+       {!clientName ? (
+-         <div className="flex-1 flex items-center justify-center border-2 border-dashed border-slate-800 rounded-2xl">
+-           <p className="text-slate-500">Select a client to begin</p>
++         <div className="flex-1 flex flex-col items-center justify-center border border-dashed border-neutral-850 rounded-3xl p-12 bg-neutral-950/20 m-6">
++           <ShieldCheck className="w-10 h-10 text-neutral-800 mb-4 animate-pulse" />
++           <p className="text-sm font-semibold text-slate-400">Select an Account to Begin Compliance Scanning</p>
+          </div>
+       ) : loadingScan || !hasScanned ? (
+-         <div className="flex-1 flex items-center justify-center border-2 border-dashed border-slate-800 rounded-2xl">
+-           <p className="text-slate-500 animate-pulse">Running live compliance scan...</p>
+-         </div>
+-      ) : (
+-        <div className="flex-1 space-y-4">
+-          {!resolvedTiming ? (
+-            <div className="bg-slate-950 border border-red-500/30 rounded-xl p-5 shadow-[0_0_20px_rgba(239,68,68,0.05)] relative overflow-hidden transition-all">
+-               <div className="absolute top-0 right-0 px-3 py-1 bg-red-500/10 text-red-400 rounded-bl-lg text-[10px] font-bold border-b border-l border-red-500/20 uppercase tracking-widest">Urgent</div>
+-               <h4 className="font-bold text-red-500 mb-2 flex items-center gap-2"><ShieldCheck className="w-5 h-5"/> TCPA Quiet-Hour Risk</h4>
+-               <p className="text-sm text-slate-300 mb-4">Flow Sequence "{flowIdentifier}" contains delay logic executing text messages to FL/TX contacts post 9:00 PM local timezone.</p>
+-               <button onClick={applyTimingFix} className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs font-bold transition-colors shadow-lg shadow-red-500/20">Programmatically Override Sequence Time</button>
+-            </div>
+-          ) : (
+-            <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-5 relative overflow-hidden transition-all opacity-80">
+-               <div className="absolute top-0 right-0 px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-bl-lg text-[10px] font-bold border-b border-l border-emerald-500/20 uppercase tracking-widest">Resolved</div>
+-               <h4 className="font-bold text-emerald-500 mb-2 flex items-center gap-2"><CheckCircle2 className="w-5 h-5"/> TCPA Quiet-Hour Risk Mitigated</h4>
+-               <p className="text-sm text-emerald-300">Flow Sequence "{flowIdentifier}" delay time was successfully shifted to observe 8AM-8PM local timezone rule.</p>
+-            </div>
+-          )}
+-
+-          {!resolvedStop ? (
+-            <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-5 shadow-[0_0_20px_rgba(245,158,11,0.05)] relative overflow-hidden transition-all">
+-               <div className="absolute top-0 right-0 px-3 py-1 bg-amber-500/10 text-amber-500 rounded-bl-lg text-[10px] font-bold border-b border-l border-amber-500/20 uppercase tracking-widest">Warning</div>
+-               <h4 className="font-bold text-amber-500 mb-2 flex items-center gap-2"><Settings className="w-5 h-5"/> Missing SMS Opt-Out Keyword</h4>
+-               <p className="text-sm text-slate-300 mb-4">Template for "{templateIdentifier}" lacks case-insensitive 'STOP' or 'OPTOUT' mandatory footer text.</p>
+-               <button onClick={applyStopKeywordFix} className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold transition-colors shadow-lg shadow-amber-500/20">Auto-Inject Compliant Footer via API</button>
+-            </div>
+-          ) : (
+-            <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-5 relative overflow-hidden transition-all opacity-80">
+-               <div className="absolute top-0 right-0 px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-bl-lg text-[10px] font-bold border-b border-l border-emerald-500/20 uppercase tracking-widest">Resolved</div>
+-               <h4 className="font-bold text-emerald-500 mb-2 flex items-center gap-2"><CheckCircle2 className="w-5 h-5"/> SMS Opt-Out Keyword Injected</h4>
+-               <p className="text-sm text-emerald-300">Template for "{templateIdentifier}" has been updated with the legal compliance footer via API patch.</p>
+-            </div>
+-          )}
+-        </div>
+-      )}
+-    </div>
+-  )
+-}
+-
+-// -------------------------------------------------------------
+-// TAB 6: Settings
+-// -------------------------------------------------------------
+ function SettingsTab({ klaviyoStatus, needsAuth, handleLogin, handleLogout }: any) {
+   const [keyValue, setKeyValue] = useState('');
+   const [submitting, setSubmitting] = useState(false);
+   const [msg, setMsg] = useState('');
+   const [errorMsg, setErrorMsg] = useState('');
+-  const { user, setClients, workspaceToken, setWorkspaceToken } = useAppContext();
++  const { user, setClients, workspaceToken, setWorkspaceToken, selectedClientId, clients } = useAppContext();
+   const [customToken, setCustomToken] = useState(workspaceToken || '');
+   const [tokenMsg, setTokenMsg] = useState('');
+ 
++  const activeClient = clients.find(c => c.klaviyo_account_id === selectedClientId);
++
++  const [shopifyShop, setShopifyShop] = useState(activeClient?.shopify_shop_name || '');
++  const [shopifyClientId, setShopifyClientId] = useState(activeClient?.shopify_client_id || '');
++  const [shopifyClientSecret, setShopifyClientSecret] = useState('');
++  const [shopifySubmitting, setShopifySubmitting] = useState(false);
++  const [shopifyMsg, setShopifyMsg] = useState('');
++  const [shopifyErrorMsg, setShopifyErrorMsg] = useState('');
++
++  const [syncingProducts, setSyncingProducts] = useState(false);
++  const [syncMsg, setSyncMsg] = useState('');
++  const [syncError, setSyncError] = useState('');
++
++  useEffect(() => {
++    setShopifyShop(activeClient?.shopify_shop_name || '');
++    setShopifyClientId(activeClient?.shopify_client_id || '');
++    setShopifyClientSecret('');
++    setShopifyMsg('');
++    setShopifyErrorMsg('');
++    setSyncMsg('');
++    setSyncError('');
++  }, [activeClient]);
++
++  const saveShopifyConfig = async () => {
++    setShopifyErrorMsg('');
++    setShopifyMsg('');
++    if (!shopifyShop || !shopifyClientId || !shopifyClientSecret) {
++      setShopifyErrorMsg("All Shopify credentials are required.");
++      return;
++    }
++    if (!user) {
++      setShopifyErrorMsg("System Error: You must be signed in.");
++      return;
++    }
++    if (!selectedClientId) {
++      setShopifyErrorMsg("Please select a client account before connecting Shopify.");
++      return;
++    }
++
++    setShopifySubmitting(true);
++
++    try {
++      const token = await user.getIdToken(true);
++      const res = await fetch('/api/config/shopify', {
++        method: 'POST',
++        headers: {
++          'Content-Type': 'application/json',
++          'x-firebase-token': token
++        },
++        body: JSON.stringify({
++          clientId: selectedClientId,
++          shopifyShopName: shopifyShop,
++          shopifyClientId,
++          shopifyClientSecret
++        })
++      });
++
++      const data = await res.json();
++      if (res.ok && data.success) {
++        setShopifyMsg(data.message || 'Shopify connection configured successfully!');
++        setShopifyClientSecret('');
++        if (data.clientData) {
++          setClients(prev => {
++            const updated = [...prev];
++            const existingIndex = updated.findIndex(c => c.klaviyo_account_id === data.clientData.klaviyo_account_id);
++            if (existingIndex >= 0) {
++              updated[existingIndex] = data.clientData;
++            } else {
++              updated.push(data.clientData);
++            }
++            return updated;
++          });
++        }
++      } else {
++        setShopifyErrorMsg(data.error || 'Failed to connect to Shopify.');
++      }
++    } catch (err: any) {
++      setShopifyErrorMsg(`Connection Error: ${err.message}`);
++    } finally {
++      setShopifySubmitting(false);
++    }
++  };
++
++  const syncShopifyProducts = async () => {
++    setSyncError('');
++    setSyncMsg('');
++    if (!user) {
++      setSyncError("You must be signed in.");
++      return;
++    }
++    if (!selectedClientId) {
++      setSyncError("No active client selected.");
++      return;
++    }
++
++    setSyncingProducts(true);
++
++    try {
++      const token = await user.getIdToken(true);
++      const res = await fetch('/api/shopify/sync-products', {
++        method: 'POST',
++        headers: {
++          'Content-Type': 'application/json',
++          'x-firebase-token': token
++        },
++        body: JSON.stringify({ clientId: selectedClientId })
++      });
++
++      const data = await res.json();
++      if (res.ok && data.success) {
++        setSyncMsg(data.message || 'Product catalog synced successfully.');
++      } else {
++        setSyncError(data.error || 'Failed to synchronize product catalog.');
++      }
++    } catch (err: any) {
++      setSyncError(`Sync Error: ${err.message}`);
++    } finally {
++      setSyncingProducts(false);
++    }
++  };
++
+   useEffect(() => {
+     setCustomToken(workspaceToken || '');
+   }, [workspaceToken]);
+@@ -1147,7 +1374,7 @@ function SettingsTab({ klaviyoStatus, needsAuth, handleLogin, handleLogout }: an
+   };
+ 
+   return (
+-    <div className="p-8 h-full overflow-y-auto hide-scrollbar flex flex-col gap-6 max-w-4xl mx-auto w-full">
++    <div className="flex-1 p-8 flex flex-col gap-6 overflow-y-auto pb-24 max-w-4xl mx-auto w-full hide-scrollbar">
+       <div>
+         <h2 className="text-2xl font-semibold tracking-tight text-white mb-1">Connection Settings</h2>
+         <p className="text-sm text-slate-400">Secure configuration center for Klaviyo and Workspace APIs.</p>
+@@ -1195,6 +1422,150 @@ function SettingsTab({ klaviyoStatus, needsAuth, handleLogin, handleLogout }: an
+         </div>
+       </div>
+ 
++      {/* SHOPIFY CLIENT CREDENTIALS GRANT INTEGRATION */}
++      <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6">
++        <div className="flex items-center justify-between mb-4">
++          <div className="flex items-center gap-2">
++            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex justify-center items-center">
++              <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
++                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
++              </svg>
++            </div>
++            <h3 className="font-bold">Shopify Organization Integration</h3>
++          </div>
++          <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono border ${
++            activeClient?.shopify_shop_name 
++              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
++              : 'bg-slate-800 text-slate-500 border-slate-700'
++          }`}>
++            {activeClient?.shopify_shop_name ? 'SHOPIFY_CONNECTED' : 'SHOPIFY_DISCONNECTED'}
++          </div>
++        </div>
++        
++        <p className="text-sm text-slate-400 mb-6">
++          Connect the active client's Shopify Partner Custom App using the 24-hour expiring **Client Credentials Grant**. The server automatically handles Just-In-Time token refreshes.
++        </p>
++
++        {!selectedClientId ? (
++          <div className="p-4 bg-slate-900/50 border border-dashed border-slate-800 text-slate-500 rounded-xl text-center text-xs">
++            ⚠️ Select an active client account in the sidebar to configure Shopify settings.
++          </div>
++        ) : (
++          <div className="space-y-4">
++            {shopifyErrorMsg && (
++              <div className="bg-red-900/30 border border-red-500/50 rounded-lg p-3 text-red-300 text-sm">
++                {shopifyErrorMsg}
++              </div>
++            )}
++            {shopifyMsg && (
++              <div className="bg-green-900/30 border border-green-500/50 rounded-lg p-3 text-green-300 text-sm">
++                {shopifyMsg}
++              </div>
++            )}
++
++            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
++              <div>
++                <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Shop Name / Subdomain</label>
++                <div className="relative flex items-center">
++                  <input
++                    type="text"
++                    placeholder="my-store-name"
++                    value={shopifyShop}
++                    onChange={e => setShopifyShop(e.target.value)}
++                    className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 pr-28 text-sm text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono"
++                  />
++                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs text-slate-500 font-mono">
++                    .myshopify.com
++                  </div>
++                </div>
++              </div>
++
++              <div>
++                <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Client ID (API Key)</label>
++                <input
++                  type="text"
++                  placeholder="Paste Shopify Client ID..."
++                  value={shopifyClientId}
++                  onChange={e => setShopifyClientId(e.target.value)}
++                  className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono"
++                />
++              </div>
++            </div>
++
++            <div>
++              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Client Secret</label>
++              <input
++                type="password"
++                placeholder={activeClient?.shopify_shop_name ? "••••••••••••••••••••••••••••••••" : "Paste Shopify Client Secret..."}
++                value={shopifyClientSecret}
++                onChange={e => setShopifyClientSecret(e.target.value)}
++                className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono"
++              />
++            </div>
++
++            <div className="flex justify-between items-center pt-2">
++              <span className="text-[11px] text-slate-500">
++                Authorized scopes needed: <code className="text-emerald-300 font-mono text-[10px]">read_products</code>
++              </span>
++              <button
++                onClick={saveShopifyConfig}
++                disabled={shopifySubmitting || !shopifyShop || !shopifyClientId || !shopifyClientSecret}
++                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-800 text-white rounded-lg font-bold text-xs transition-all border border-emerald-500 shadow-lg shadow-emerald-500/10 disabled:shadow-none disabled:border-transparent cursor-pointer"
++              >
++                {shopifySubmitting ? 'Verifying Store...' : 'Verify & Save Connection'}
++              </button>
++            </div>
++
++            {/* PRODUCT CATALOG SYNCHRONIZATION UTILITY */}
++            {activeClient?.shopify_shop_name && (
++              <div className="mt-6 pt-5 border-t border-slate-800">
++                <div className="flex items-center gap-2 mb-3">
++                  <RefreshCw className={`w-4 h-4 text-emerald-400 ${syncingProducts ? 'animate-spin' : ''}`} />
++                  <h4 className="font-bold text-xs uppercase text-slate-400 tracking-wider">Product Catalog Sync Pipeline</h4>
++                </div>
++                
++                {syncError && (
++                  <div className="mb-3 bg-red-900/20 border border-red-500/30 rounded-lg p-3 text-red-400 text-xs font-mono">
++                    {syncError}
++                  </div>
++                )}
++                {syncMsg && (
++                  <div className="mb-3 bg-green-900/20 border border-green-500/30 rounded-lg p-3 text-green-300 text-xs">
++                    {syncMsg}
++                  </div>
++                )}
++
++                <div className="flex items-center justify-between p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl">
++                  <div className="max-w-[70%]">
++                    <div className="font-semibold text-xs text-white mb-1">Import/Sync Catalog Cache</div>
++                    <div className="text-[10px] text-slate-500 leading-normal">
++                      Pulls your latest Shopify active inventory catalogs directly into SQLite databases, instantly fueling campaign copywriters with true SKU features.
++                    </div>
++                  </div>
++                  <button
++                    onClick={syncShopifyProducts}
++                    disabled={syncingProducts}
++                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow"
++                  >
++                    {syncingProducts ? (
++                      <>
++                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
++                        <span>Caching Catalogs...</span>
++                      </>
++                    ) : (
++                      <>
++                        <Download className="w-3.5 h-3.5" />
++                        <span>Cache Product Catalog</span>
++                      </>
++                    )}
++                  </button>
++                </div>
++              </div>
++            )}
++          </div>
++        )}
++      </div>
++
+       <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+         <div className="flex items-center gap-2 mb-4">
+            <svg className="w-8 h-8 opacity-80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+@@ -1577,4 +1948,271 @@ function MetricCard({title, value, desc}: {title: string, value: string, desc: s
+       <p className="text-[10px] text-slate-450 font-medium leading-relaxed">{desc}</p>
+     </div>
+   );
++}
++
++function KnowledgeBaseTab() {
++  const [playbooks, setPlaybooks] = useState<{ name: string; content: string; isUniversal: boolean; brandName?: string }[]>([]);
++  const [loading, setLoading] = useState(false);
++  const [selectedPlaybook, setSelectedPlaybook] = useState<number | null>(null);
++  const { fetchKlaviyo } = useKlaviyoApi();
++  const { clients, selectedClientId } = useAppContext();
++  const clientName = clients.find(c => c.klaviyo_account_id === selectedClientId)?.company_name;
++
++  useEffect(() => {
++    let mounted = true;
++    (async () => {
++      setLoading(true);
++      try {
++        const res = await fetchKlaviyo(`/api/knowledge?clientId=${selectedClientId || ""}`);
++        const data = await res.json();
++        if (mounted && data.success) {
++          setPlaybooks(data.playbooks || []);
++          if (data.playbooks && data.playbooks.length > 0) {
++            setSelectedPlaybook(0);
++          } else {
++            setSelectedPlaybook(null);
++          }
++        }
++      } catch (err) {
++        console.error("Error reading knowledge playbooks:", err);
++      } finally {
++        if (mounted) setLoading(false);
++      }
++    })();
++    return () => { mounted = false; };
++  }, [fetchKlaviyo, selectedClientId]);
++
++  // Helper to render inline code and highlight key terms dynamically
++  const formatText = (text: string) => {
++    // List of key operational metrics/keywords to highlight
++    const keywords = [
++      '9:00 PM', '8:00 AM', '2:30 PM', '1.2x AOV', 'STOP', 'OPTOUT', '60:40', 
++      'SPF', 'DKIM', 'DMARC', 'Bronze', 'Silver', 'Gold', 'Platinum VIP',
++      '2 total messages', '1 SMS message', '>24-hour'
++    ];
++    
++    let formatted = text;
++    // Simple replacement to inject pill classes for keywords
++    keywords.forEach(keyword => {
++      const regex = new RegExp(`\\b${keyword}\\b`, 'g');
++      formatted = formatted.replace(regex, `<span class="bg-brand-whale/15 border border-brand-whale/30 px-1.5 py-0.5 rounded font-mono text-[10px] text-brand-whale font-bold tracking-tight shadow-sm">${keyword}</span>`);
++    });
++    
++    return formatted;
++  };
++
++  // Helper to parse custom markdown alerts
++  const renderAlert = (paraText: string, idx: number) => {
++    const lines = paraText.split("\n");
++    const firstLine = lines[0] || "";
++    
++    let type: 'note' | 'important' | 'warning' | 'tip' = 'note';
++    let label = 'NOTE';
++    let colorClasses = 'bg-brand-whale/5 border-brand-whale/25 text-brand-whale';
++    let icon = <BookOpen className="w-4 h-4 shrink-0 text-brand-whale" />;
++    
++    if (firstLine.includes("[!IMPORTANT]")) {
++      type = 'important';
++      label = 'CRITICAL REQUIREMENT';
++      colorClasses = 'bg-purple-500/5 border-purple-500/25 text-purple-450';
++      icon = <ShieldCheck className="w-4 h-4 shrink-0 text-purple-500" />;
++    } else if (firstLine.includes("[!WARNING]")) {
++      type = 'warning';
++      label = 'COMPLIANCE ALERT';
++      colorClasses = 'bg-amber-500/5 border-amber-500/25 text-amber-450';
++      icon = <AlertTriangle className="w-4 h-4 shrink-0 text-amber-500" />;
++    } else if (firstLine.includes("[!TIP]")) {
++      type = 'tip';
++      label = 'OPTIMIZATION TIP';
++      colorClasses = 'bg-emerald-500/5 border-emerald-500/25 text-emerald-450';
++      icon = <Sparkles className="w-4 h-4 shrink-0 text-emerald-500" />;
++    }
++    
++    const alertBody = lines.slice(1).join("\n").replace(/^>\s*/gm, "");
++    
++    return (
++      <div key={idx} className={`p-5 border rounded-2xl flex flex-col gap-1.5 shadow-sm leading-relaxed ${colorClasses}`}>
++        <div className="flex items-center gap-2 font-bold uppercase tracking-wider font-mono text-[9px] mb-0.5">
++          {icon}
++          <span>{label}</span>
++        </div>
++        <p className="text-xs leading-relaxed font-sans" dangerouslySetInnerHTML={{ __html: formatText(alertBody) }} />
++      </div>
++    );
++  };
++
++  const renderPlaybookContent = (content: string) => {
++    // Separate sections by '##'
++    const rawSections = content.split(/\n##\s+/);
++    const introSection = rawSections[0] || "";
++    
++    let title = "";
++    let introText = "";
++    
++    const introLines = introSection.split("\n");
++    introLines.forEach(line => {
++      if (line.startsWith("# ")) {
++        title = line.replace("# ", "").trim();
++      } else if (line.trim() && !line.startsWith("---")) {
++        introText += line + "\n";
++      }
++    });
++
++    return (
++      <div className="space-y-6">
++        {/* Playbook Header Area */}
++        <div className="border-b border-neutral-850 pb-4 select-text">
++          <span className="text-[9px] font-mono text-indigo-400 uppercase tracking-widest font-extrabold block mb-1">
++            Active Playbook Schema
++          </span>
++          <h3 className="text-xl font-bold font-display text-white select-text leading-tight">{title}</h3>
++          {introText.trim() && (
++            <p className="text-xs text-slate-450 mt-2 select-text font-medium leading-relaxed max-w-2xl">{introText.trim()}</p>
++          )}
++        </div>
++
++        {/* Playbook Sections (Grid of Glass Cards) */}
++        <div className="grid grid-cols-1 gap-5">
++          {rawSections.slice(1).map((sectionStr, sIdx) => {
++            const lines = sectionStr.split("\n");
++            const heading = lines[0] || "Section";
++            const body = lines.slice(1).join("\n").trim();
++            
++            // Check if the body is an alert box
++            if (body.startsWith(">")) {
++              return renderAlert(body, sIdx);
++            }
++            
++            // Parse body into bullet lists, tables, and standard paragraphs
++            const paragraphs = body.split("\n\n");
++            
++            return (
++              <div key={sIdx} className="glass-card rounded-2xl p-5 border border-neutral-850 relative overflow-hidden group select-text">
++                {/* Visual Accent bar */}
++                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-brand-whale/30 to-indigo-500/20" />
++                
++                <h4 className="text-sm font-bold text-indigo-300 leading-tight mb-3.5 font-display">{heading}</h4>
++                
++                <div className="space-y-3.5 font-sans">
++                  {paragraphs.map((para, pIdx) => {
++                    const trimmedPara = para.trim();
++                    if (!trimmedPara) return null;
++                    
++                    if (trimmedPara.startsWith("- ") || trimmedPara.startsWith("* ")) {
++                      return (
++                        <ul key={pIdx} className="list-none space-y-2 pl-1 font-sans">
++                          {trimmedPara.split("\n").map((li, j) => (
++                            <li key={j} className="text-xs text-slate-350 flex items-start gap-2.5 leading-relaxed font-sans">
++                              <span className="w-1.5 h-1.5 rounded-full bg-brand-whale shrink-0 mt-1.5 shadow-[0_0_8px_#00f2fe]" />
++                              <span dangerouslySetInnerHTML={{ __html: formatText(li.replace(/^[-*]\s+/, "")) }} />
++                            </li>
++                          ))}
++                        </ul>
++                      );
++                    }
++                    
++                    if (trimmedPara.startsWith("|")) {
++                      const rows = trimmedPara.split("\n");
++                      return (
++                        <div key={pIdx} className="overflow-x-auto my-3 border border-neutral-850 rounded-xl bg-neutral-950/20 shadow-inner">
++                          <table className="w-full text-left text-xs border-collapse font-sans">
++                            <tbody>
++                              {rows.map((rowStr, rIdx) => {
++                                const cells = rowStr.split("|").filter((c, cIdx) => cIdx > 0 && cIdx < rowStr.split("|").length - 1);
++                                if (rowStr.includes("---")) return null;
++                                return (
++                                  <tr key={rIdx} className={cn("border-b border-neutral-850/50", rIdx === 0 ? "bg-neutral-950/50 font-bold text-white" : "hover:bg-neutral-900/20 text-slate-350")}>
++                                    {cells.map((cell, cIdx) => (
++                                      <td key={cIdx} className="p-3.5 font-sans leading-relaxed" dangerouslySetInnerHTML={{ __html: formatText(cell.trim()) }} />
++                                    ))}
++                                  </tr>
++                                );
++                              })}
++                            </tbody>
++                          </table>
++                        </div>
++                      );
++                    }
++                    
++                    return (
++                      <p key={pIdx} className="text-xs text-slate-350 font-sans leading-relaxed select-text" dangerouslySetInnerHTML={{ __html: formatText(trimmedPara) }} />
++                    );
++                  })}
++                </div>
++              </div>
++            );
++          })}
++        </div>
++      </div>
++    );
++  };
++
++  return (
++    <div className="flex-1 p-8 flex flex-col gap-6 bg-neutral-900 pb-20 overflow-y-auto hide-scrollbar sophisticated-gradient">
++      <div className="flex justify-between items-end shrink-0">
++        <div>
++          <h2 className="text-2xl font-display font-extrabold tracking-tight text-white mb-1">
++            Guidelines & Playbooks Library
++          </h2>
++          <p className="text-xs text-slate-450 font-medium">
++            Browse and manage universal legal guidelines and dynamic brand-specific copywriting playbooks.
++          </p>
++        </div>
++      </div>
++
++      {loading ? (
++        <div className="flex-1 flex flex-col items-center justify-center border border-dashed border-neutral-850 rounded-3xl p-12 bg-neutral-950/20">
++          <BookOpen className="w-10 h-10 text-neutral-800 mb-4 animate-pulse" />
++          <p className="text-sm font-semibold text-slate-400">Loading playbooks & directives...</p>
++        </div>
++      ) : playbooks.length === 0 ? (
++        <div className="flex-1 flex flex-col items-center justify-center border border-dashed border-neutral-850 rounded-3xl p-12 bg-neutral-950/20">
++          <BookOpen className="w-10 h-10 text-neutral-800 mb-4 animate-pulse" />
++          <p className="text-sm font-semibold text-slate-400">No playbooks found in guidelines database.</p>
++        </div>
++      ) : (
++        <div className="flex-1 flex gap-6 min-h-[500px]">
++          {/* Playbooks Index (Left) */}
++          <div className="w-80 flex flex-col gap-2 shrink-0 select-none">
++            <span className="text-[9px] font-bold font-mono text-slate-500 uppercase tracking-widest px-2 mb-1">Directives Index</span>
++            {playbooks.map((p, idx) => (
++              <button
++                key={idx}
++                onClick={() => setSelectedPlaybook(idx)}
++                className={cn(
++                  "w-full text-left p-3.5 rounded-xl border transition-all text-xs font-semibold select-none cursor-pointer flex flex-col gap-1.5",
++                  selectedPlaybook === idx
++                    ? "bg-brand-whale/10 text-brand-whale border-brand-whale/20 shadow-[0_0_15px_rgba(0,242,254,0.02)]"
++                    : "bg-neutral-950/40 hover:bg-neutral-900 border-neutral-850 text-slate-400 hover:text-slate-200"
++                )}
++              >
++                <div className="flex items-center gap-3 w-full">
++                  <BookOpen className="w-4 h-4 shrink-0" />
++                  <span className="truncate flex-1 uppercase tracking-tight">{p.name.replace(".md", "").replace(/_/g, " ").toUpperCase()}</span>
++                </div>
++                
++                {/* Visual indicator badge */}
++                <div className="flex pl-7">
++                  {p.isUniversal ? (
++                    <span className="px-1.5 py-0.5 bg-brand-whale/10 text-brand-whale border border-brand-whale/20 rounded text-[7px] font-mono font-bold tracking-widest uppercase">
++                      Universal
++                    </span>
++                  ) : (
++                    <span className="px-1.5 py-0.5 bg-amber-500/10 text-amber-550 border border-amber-500/20 rounded text-[7px] font-mono font-bold tracking-widest uppercase max-w-[180px] truncate">
++                      {p.brandName || 'Brand Asset'}
++                    </span>
++                  )}
++                </div>
++              </button>
++            ))}
++          </div>
++
++          {/* Active Contents (Right) */}
++          <div className="flex-1 bg-neutral-950/40 border border-neutral-850/60 rounded-2xl p-6 shadow-inner overflow-y-auto select-text font-sans hide-scrollbar">
++            {selectedPlaybook !== null && playbooks[selectedPlaybook] && renderPlaybookContent(playbooks[selectedPlaybook].content)}
++          </div>
++        </div>
++      )}
++    </div>
++  );
+ }
+\ No newline at end of file

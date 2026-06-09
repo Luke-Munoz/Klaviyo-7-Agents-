@@ -1,76 +1,51 @@
-# ASCND DIGITAL: EMAIL 03 BRIEF — VOLCANO SOIL SOURCING
-* **Client Name:** ASCND Digital
-* **Handoff Status:** Handoff Status: Pending Human Design Team Action
-* **AOV Target Split Threshold (1.2x AOV):** $162.00
-
----
-
 ## Module 1: Authority Hero
-* **Photography Direction:** Stone background, direct warm sunlight, showcasing coffee cherry plants.
-* **Eyebrow Line:** EDITION THREE · VOLCANO SOIL SOURCING
-* **Hero Headline:** "Volcano soil, direct trade sourcing, premium cocoa finish."
-* **Ingredient Deck Chips:** Cocoa nibs · Direct Trade · Volcano Soil grown · Medium Roast
-* **Link + Meta:** SHOP THE BLEND → $28 · 20–30 cups per bag
+- Photography description: A hand holding a coffee cherry, showing the vibrant red fruit, with a coffee farm in the blurred background.
+- Eyebrow Line: EDITION THREE · COMPLEX & BALANCED
+- Hero Headline: Volcano Soil, Swiss Water Process, Direct Trade — the origin protocols, in your cup.
+- Ingredient deck chips: Cocoa nibs · Direct Trade · Volcano Soil grown · Medium Roast
+- Dynamic Link + Meta: SECURE THE EDITION -> $28 · 12oz bag
 
----
+## Module 2: Cost-per-use Math
+- 3-column comparison band: ASCND Coffee Co. ($1.00 per cup) vs Daily Cafe Brew ($5.00 per cup)
+- Centered supporting line: Experience premium quality, cup after cup, without the daily cafe expense.
 
-## Module 2: Cost-Per-Use Math
-* **Left Column:** ASCND Digital · $0.80 per cup
-* **Center Column:** vs.
-* **Right Column:** PRESTIGE COFFEE SHOP · $4.50 per cup
-* **Supporting Line:** We sourced direct-trade beans and roast them fresh to order.
+## Module 3: Duo Spotlight 1
+- 2-column spotlight layout. Deep brown accent color on left with product, content stacked on right:
+  - Eyebrow: RICH & NUANCED
+  - Headline: Savor the intricate layers of flavor.
+  - Product 1 line: Guatemalan Antigua Reserve: Complex flavor profile featuring sweet cocoa nibs, spiced citrus, and a clean caramel finish.
+  - Product 2 line: Ethiopian Yirgacheffe Single-Origin: Jasmine aroma, bright blueberry undertones, and a crisp lemon-tea finish.
+  - Meta: Medium Roast · Light Roast
+  - CTA Button: EXPLORE COMPLEXITY
 
----
-
-## Module 3: Duo Spotlight 1 — Guatemalan Antigua Reserve
-* **Accent Background:** Moss Green Block (Left) / Centered Bag
-* **Content Column (Right):**
-  * **Eyebrow:** DUO ONE · GUATEMALAN ANTIGUA RESERVE
-  * **Headline:** Spiced citrus finish. Rich chocolate notes.
-  * **Shampoo Line:** Medium roast profile
-  * **Conditioner Line:** Shade-grown Arabica
-  * **Meta:** Spiced Orange + Cocoa
-  * **CTA:** SHOP GUATEMALAN →
-
----
-
-## Module 4: Duo Spotlight 2 (Flipped) — Decaf Midnight Velvet
-* **Accent Background:** Beaver Brown Block (Right) / Centered Bag
-* **Content Column (Left):**
-  * **Eyebrow:** DUO TWO · DECAF MIDNIGHT VELVET
-  * **Headline:** Caramelized sweetness. 100% caffeine-free.
-  * **Shampoo Line:** Medium-dark roast
-  * **Conditioner Line:** Swiss Water processed
-  * **Meta:** Caramel + Almond
-  * **CTA:** SHOP DECAF →
-
----
+## Module 4: Duo Spotlight 2 (Flipped)
+- Content on left, Rich cream accent color block on right. Same structure as Duo 1:
+  - Eyebrow: TRANSPARENT & ETHICAL
+  - Headline: Know the hands that cultivate your coffee.
+  - Product 1 line: Guatemalan Antigua Reserve: Direct Trade, Volcano Soil grown.
+  - Product 2 line: Ethiopian Yirgacheffe Single-Origin: Organic Arabica, Single-Origin.
+  - Meta: Fair Practices · Sustainable Future
+  - CTA Button: LEARN ABOUT DIRECT TRADE
 
 ## Module 5: Active Complex Comparison
-* **Theme:** Full-width band, charcoal background, cream typography.
-* **Headline:** The roast freshness the baristas trust.
-* **Comparison Matrix:**
-  * Starbucks Roast | Same | Fresh-roast Organic Arabica
-  * Blue Bottle Single-Origin | Same | Direct-trade Volcano soil reserve
-  * Standard Decaf | Same | Swiss Water 100% chemical-free
-* **Footer:** Sourced via direct-trade, roasted fresh weekly.
-
----
+- Full-width band with charcoal background and cream type.
+- Three rows pairing a recognized prestige product on left with our matching active complex on right, separated by "Experience the same":
+  - Counter Culture Apollo | Experience the same | ASCND Guatemalan Antigua Reserve (Cocoa & Spiced Citrus)
+  - Verve Streetlevel | Experience the same | ASCND Ethiopian Yirgacheffe (Jasmine & Blueberry)
+  - George Howell Alchemy | Experience the same | ASCND Decaf Midnight Velvet (Caramel & Almond)
+- Small substantiation footer: Our commitment to unparalleled taste notes and ethical sourcing.
 
 ## Module 6: Editorial Detail
-* **Theme:** Two-column section, sand-tinted background. Dark macro photograph on the left, copy on the right.
-* **Eyebrow:** FROM THE ROASTERY
-* **Headline:** *"Why Volcano Soil produces a denser, more complex flavor."*
-* **Body Copy:** Volcano soils are rich in micronutrients, feeding the Arabica cherry bush with quality. This density develops slowly, concentrating flavor notes.
-* **Underlined Link:** READ THE SOIL REPORT →
-
----
+- Two-column section, sand-tinted background. Dark macro photograph on left, content on right:
+  - Photography description: A close-up of coffee beans being sorted by hand on a wooden tray, emphasizing craftsmanship.
+  - Eyebrow: FROM THE ROASTERY
+  - Italic pull-quote headline: *"Direct trade isn't just a label; it's a relationship built on respect and quality."*
+  - Body copy: Our Direct Trade initiative ensures that the farmers who cultivate our exceptional beans receive equitable compensation and support. This commitment to transparency and fairness not only empowers communities but also guarantees the highest quality coffee, from seed to your cup. The Guatemalan Antigua Reserve is a prime example of this philosophy in action.
+  - Underlined text link: OUR DIRECT TRADE PROMISE
 
 ## Module 7: Quiz Pivot
-* **Theme:** Full-width cream section, generous vertical padding. Centered stack.
-* **Eyebrow:** MATCH YOUR ROAST PROFILE
-* **Headline:** Find the blend built for how you brew.
-* **Button CTA:** TAKE THE BREW QUIZ · 60 SECONDS
-
----
-* **Handoff Status:** Pending Human Design Team Action
+- Full-width cream section, centering stack:
+  - Eyebrow: MATCH YOUR PERFECT BREW
+  - Headline: Find the origin story built for your palate.
+  - Body: Whether you prefer bright and floral or bold and earthy, our curated selection has a coffee tailored for you. Take our quick quiz to discover your ideal match.
+  - Button: TAKE THE QUIZ · 60 SECONDS

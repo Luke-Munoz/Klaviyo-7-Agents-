@@ -27,15 +27,23 @@ function main() {
         encrypted_api_key TEXT NOT NULL,
         shopify_shop_name TEXT,
         encrypted_shopify_api_key TEXT,
+        shopify_client_id TEXT,
+        encrypted_shopify_client_secret TEXT,
+        encrypted_shopify_access_token TEXT,
+        shopify_expires_at TEXT,
         updated_at TEXT NOT NULL
       );
     `, (err) => {
       if (err) console.error("Error creating client_metadata:", err.message);
-      
-      // Safe column additions for existing installations
-      db.run("ALTER TABLE client_metadata ADD COLUMN shopify_shop_name TEXT", () => {});
-      db.run("ALTER TABLE client_metadata ADD COLUMN encrypted_shopify_api_key TEXT", () => {});
     });
+
+    // Safe column additions for existing installations (flattened in serialize to prevent race close conditions)
+    db.run("ALTER TABLE client_metadata ADD COLUMN shopify_shop_name TEXT", () => {});
+    db.run("ALTER TABLE client_metadata ADD COLUMN encrypted_shopify_api_key TEXT", () => {});
+    db.run("ALTER TABLE client_metadata ADD COLUMN shopify_client_id TEXT", () => {});
+    db.run("ALTER TABLE client_metadata ADD COLUMN encrypted_shopify_client_secret TEXT", () => {});
+    db.run("ALTER TABLE client_metadata ADD COLUMN encrypted_shopify_access_token TEXT", () => {});
+    db.run("ALTER TABLE client_metadata ADD COLUMN shopify_expires_at TEXT", () => {});
 
     // 2. Create historical_agent_actions table
     db.run(`
@@ -94,6 +102,23 @@ function main() {
       );
     `, (err) => {
       if (err) console.error("Error creating shopify_products:", err.message);
+    });
+
+    // 6. Create shopify_orders table
+    db.run(`
+      CREATE TABLE IF NOT EXISTS shopify_orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client_id TEXT NOT NULL,
+        order_id TEXT NOT NULL,
+        customer_id TEXT,
+        email TEXT,
+        total_price REAL NOT NULL,
+        created_at TEXT NOT NULL,
+        financial_status TEXT,
+        UNIQUE(client_id, order_id)
+      );
+    `, (err) => {
+      if (err) console.error("Error creating shopify_orders:", err.message);
     });
   });
 

@@ -37,19 +37,16 @@ export function Header({ klaviyoStatus, syncToSheets }: HeaderProps) {
   const isMock = workspaceToken?.startsWith("mock-") || workspaceToken?.includes("mock");
 
   return (
-    <header className="h-16 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800/60 flex items-center justify-between px-6 shrink-0 z-50 sticky top-0">
+    <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 z-50 sticky top-0 shadow-sm">
       {/* Left Brand Area */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 bg-gradient-to-br from-brand-blue to-brand-whale rounded-xl flex items-center justify-center font-bold text-white text-sm shadow-md shadow-blue-500/10 triple-whale-glow select-none">
+        <div className="w-8 h-8 bg-brand-whale rounded-lg flex items-center justify-center font-bold text-white text-sm shadow-sm select-none">
           ASC
         </div>
         <div className="flex flex-col">
-          <h1 className="font-display font-extrabold text-sm tracking-tight text-white select-none">
+          <h1 className="font-display font-extrabold text-sm tracking-tight text-slate-900 select-none">
             ASCND DIGITAL
           </h1>
-          <span className="text-[9px] text-slate-500 font-mono tracking-widest uppercase select-none hidden sm:block">
-            Lifecycle Command Center
-          </span>
         </div>
       </div>
       
@@ -64,7 +61,7 @@ export function Header({ klaviyoStatus, syncToSheets }: HeaderProps) {
                 <select 
                   value={selectedClientId} 
                   onChange={e => setSelectedClientId(e.target.value)}
-                  className="bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-slate-200 text-xs rounded-xl px-3 py-1.5 outline-none font-medium cursor-pointer transition-colors shadow-inner"
+                  className="bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs rounded-lg px-3 py-1.5 outline-none font-medium cursor-pointer transition-colors"
                 >
                   {clients.map(c => (
                     <option key={c.klaviyo_account_id} value={c.klaviyo_account_id}>
@@ -73,81 +70,74 @@ export function Header({ klaviyoStatus, syncToSheets }: HeaderProps) {
                   ))}
                 </select>
               ) : (
-                <span className="text-xs text-slate-600 bg-neutral-900/50 border border-neutral-800 px-3 py-1.5 rounded-xl italic">No active clients</span>
+                <span className="text-xs text-slate-500 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg italic">No active clients</span>
               )}
             </div>
 
-            {/* Glowing System Integration Status Pills */}
+            {/* Simple System Status Pills */}
             <div className="flex items-center gap-2">
               {klaviyoStatus && workspaceToken ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-brand-emerald text-[9px] font-bold uppercase tracking-wider font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse" />
-                  {isMock ? "Mock Connected" : "Core Live"}
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+                  <CheckCircle2 className="w-3 h-3" />
+                  {isMock ? "Mock Connected" : "Connected"}
                 </div>
-              ) : klaviyoStatus ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-whale/10 border border-brand-whale/20 rounded-full text-brand-whale text-[9px] font-bold uppercase tracking-wider font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-whale animate-pulse" />
-                  Klaviyo OK
-                </div>
-              ) : workspaceToken ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-brand-blue/10 border border-brand-blue/20 rounded-full text-brand-blue text-[9px] font-bold uppercase tracking-wider font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse" />
-                  Workspace OK
+              ) : klaviyoStatus || workspaceToken ? (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 border border-blue-200 rounded-full text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                  <CheckCircle2 className="w-3 h-3" />
+                  Partial Setup
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-500 text-[9px] font-bold uppercase tracking-wider font-mono">
-                  <AlertTriangle className="w-2.5 h-2.5" />
-                  Offline Sandbox
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-full text-amber-700 text-[10px] font-bold uppercase tracking-wider">
+                  <AlertTriangle className="w-3 h-3" />
+                  Disconnected
                 </div>
               )}
             </div>
             
             {/* Action Buttons */}
-            <div className="h-6 w-[1px] bg-neutral-800" />
+            <div className="h-6 w-[1px] bg-slate-200" />
 
             <button 
               onClick={handleSync}
               disabled={isSyncing || !workspaceToken}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 hover:bg-neutral-850 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 rounded-xl text-xs font-semibold transition-all border border-neutral-800 hover:border-neutral-700 shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 rounded-lg text-xs font-semibold transition-all border border-slate-200 shadow-sm cursor-pointer"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-brand-emerald" />
-              <span className="hidden sm:inline">Sync Ledger</span>
+              <span className="hidden sm:inline">Export to Sheets</span>
               {isSyncing && <RefreshCw className="w-3 h-3 animate-spin text-slate-400" />}
             </button>
 
             {/* Profile Avatar & Sign Out */}
-            <div className="flex items-center gap-3 pl-1 border-l border-neutral-800">
+            <div className="flex items-center gap-3 pl-2 border-l border-slate-200">
               <div className="relative group">
                 {user.photoURL ? (
                   <img 
                     src={user.photoURL} 
                     alt={user.displayName || 'User'} 
-                    className="w-8 h-8 rounded-xl border border-neutral-800 group-hover:border-neutral-700 transition-colors shadow-sm select-none"
+                    className="w-8 h-8 rounded-lg border border-slate-200 shadow-sm select-none"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-neutral-800 to-neutral-750 border border-neutral-700 flex items-center justify-center font-display font-bold text-white text-xs select-none shadow-sm">
+                  <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center font-display font-bold text-slate-700 text-xs select-none shadow-sm">
                     {getInitials()}
                   </div>
                 )}
                 
                 {/* Active connection visual badge */}
-                <span className="absolute bottom-[-1px] right-[-1px] w-2.5 h-2.5 bg-brand-emerald border border-neutral-950 rounded-full flex items-center justify-center">
-                  <UserCheck className="w-1.5 h-1.5 text-white" style={{ strokeWidth: 3 }} />
-                </span>
+                <span className="absolute bottom-[-2px] right-[-2px] w-2.5 h-2.5 bg-brand-emerald border-2 border-white rounded-full"></span>
               </div>
               
               <div className="flex flex-col hidden lg:flex select-none">
-                <span className="text-xs font-semibold text-slate-200 leading-tight">
+                <span className="text-xs font-semibold text-slate-900 leading-tight">
                   {user.displayName || 'Luke'}
                 </span>
-                <span className="text-[9px] text-slate-500 font-mono truncate max-w-[120px]">
+                <span className="text-[10px] text-slate-500 truncate max-w-[120px]">
                   {isMock ? 'Offline Developer' : user.email || 'munozluke1@gmail.com'}
                 </span>
               </div>
 
               <button 
                 onClick={handleLogout}
-                className="px-3 py-1.5 bg-neutral-900 hover:bg-red-950/20 text-slate-400 hover:text-red-400 rounded-xl text-xs font-semibold transition-all border border-neutral-800 hover:border-red-900/30 shadow-sm cursor-pointer"
+                className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 rounded-lg text-xs font-semibold transition-all border border-slate-200 shadow-sm cursor-pointer ml-1"
               >
                 Sign Out
               </button>

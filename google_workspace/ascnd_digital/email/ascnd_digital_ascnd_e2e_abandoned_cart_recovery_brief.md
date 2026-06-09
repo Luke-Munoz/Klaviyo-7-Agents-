@@ -5,7 +5,7 @@
 > **HANDOFF STATUS:** Pending Human Design Team Action
 > **CLIENT:** ASCND Digital
 > **FLOW SCHEMA:** ASCND E2E Abandoned Cart Recovery
-> **DATE GENERATED:** 2026-05-24T23:08:27.271Z
+> **DATE GENERATED:** 2026-05-29T01:28:20.063Z
 
 ---
 

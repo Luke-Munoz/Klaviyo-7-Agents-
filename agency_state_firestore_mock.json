@@ -39,6 +39,26 @@
       "flow_id": "brief_flow_v29el4y7d",
       "template_id": "R8Wm5h",
       "completed_at": "2026-05-25T03:09:49.123Z"
+    },
+    "task_yct35h0zh": {
+      "source": "Metric Polling Scout",
+      "warning_type": "AOV Drop Warning",
+      "description": "CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.",
+      "metrics": {
+        "bounce_rate": 0.024,
+        "aov": 98
+      },
+      "priority": "High",
+      "status": "completed",
+      "created_at": "2026-05-27T01:14:01.776Z",
+      "id": "task_yct35h0zh",
+      "specialist_role": "Strategist",
+      "urgency_level": "High",
+      "strategic_brief": "### Strategic brief framework for Mock Agency Client\n- Metric Warning: CRITICAL CAMPAIGN FAILURE: Requires immediate Strategist action to formulate a high-converting customer promo recovery brief.\n- Calculated VIP Branch Split: $162 (1.2x AOV)\n- Timing: Enforced TCPA Quiet Hours daylight window delay.",
+      "approved_at": "2026-05-27T01:14:05.037Z",
+      "flow_id": "brief_flow_7hgudgeeq",
+      "template_id": "UiMTeC",
+      "completed_at": "2026-05-27T01:14:06.213Z"
     }
   }
 }

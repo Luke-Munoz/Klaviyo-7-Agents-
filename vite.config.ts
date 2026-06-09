@@ -17,7 +17,7 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {
-        ignored: ['**/agency_state.db', '**/google_workspace/**', '**/.git/**']
+        ignored: ['**/agency_state.db', '**/google_workspace/**', '**/.git/**', '**/knowledge/**', '**/scratch/**', '**/client_assets/**']
       },
     },
   };

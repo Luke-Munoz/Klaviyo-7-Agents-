@@ -1,76 +1,51 @@
-# ASCND DIGITAL: EMAIL 02 BRIEF — FRESH ROASTED EDITION
-* **Client Name:** ASCND Digital
-* **Handoff Status:** Handoff Status: Pending Human Design Team Action
-* **AOV Target Split Threshold (1.2x AOV):** $162.00
-
----
-
 ## Module 1: Authority Hero
-* **Photography Direction:** Polished stone surface with side lighting, showcasing freshly ground espresso extraction.
-* **Eyebrow Line:** EDITION TWO · STALE VS FRESH EXTRACTION
-* **Hero Headline:** "90% of retail coffee is stale before you open it. Ours is fresh-roasted."
-* **Ingredient Deck Chips:** Earthy aroma · Dark Chocolate notes · Wild Harvested · Dark Roast
-* **Link + Meta:** SHOP THE BLEND → $26 · 20–30 cups per bag
+- Photography description: Steam rising from a freshly poured dark coffee in a ceramic mug, with a cozy, warm light.
+- Eyebrow Line: EDITION TWO · BOLD & VELVETY
+- Hero Headline: 70% of your coffee is just a blend. Your palate deserves more.
+- Ingredient deck chips: Earthy aroma · Dark Chocolate notes · Wild Harvested · Dark Roast
+- Dynamic Link + Meta: SECURE THE EDITION -> $26 · 12oz bag
 
----
+## Module 2: Cost-per-use Math
+- 3-column comparison band: ASCND Coffee Co. ($1.00 per cup) vs Daily Cafe Brew ($5.00 per cup)
+- Centered supporting line: Experience premium quality, cup after cup, without the daily cafe expense.
 
-## Module 2: Cost-Per-Use Math
-* **Left Column:** ASCND Digital · $0.80 per cup
-* **Center Column:** vs.
-* **Right Column:** PRESTIGE COFFEE SHOP · $4.50 per cup
-* **Supporting Line:** We sourced direct-trade beans and roast them fresh to order.
+## Module 3: Duo Spotlight 1
+- 2-column spotlight layout. Rich cream accent color on left with product, content stacked on right:
+  - Eyebrow: DEEP & INTENSE
+  - Headline: Uncover the profound depths of flavor.
+  - Product 1 line: Sumatran Dark Forest Blend: Rich earthiness, deep dark chocolate notes, full velvety body and low acidity. Dark roasted.
+  - Product 2 line: Decaf Midnight Velvet: Decaffeinated using 100% chemical-free Swiss Water process. Rich caramel and sweet almond notes.
+  - Meta: Dark Roast · Medium-Dark Roast
+  - CTA Button: EXPLORE BOLD BLENDS
 
----
-
-## Module 3: Duo Spotlight 1 — Sumatran Dark Forest Blend
-* **Accent Background:** Moss Green Block (Left) / Centered Bag
-* **Content Column (Right):**
-  * **Eyebrow:** DUO ONE · SUMATRAN DARK FOREST BLEND
-  * **Headline:** Heavy velvety body. Rich cocoa finish.
-  * **Shampoo Line:** Dark roast profile
-  * **Conditioner Line:** Low acidity
-  * **Meta:** Forest Wood + Cocoa
-  * **CTA:** SHOP SUMATRAN →
-
----
-
-## Module 4: Duo Spotlight 2 (Flipped) — Guatemalan Antigua Reserve
-* **Accent Background:** Beaver Brown Block (Right) / Centered Bag
-* **Content Column (Left):**
-  * **Eyebrow:** DUO TWO · GUATEMALAN ANTIGUA RESERVE
-  * **Headline:** Spiced citrus complexity. Cocoa nibs finish.
-  * **Shampoo Line:** Medium roast profile
-  * **Conditioner Line:** Washed processed origin
-  * **Meta:** Sweet Citrus + Cocoa
-  * **CTA:** SHOP GUATEMALAN →
-
----
+## Module 4: Duo Spotlight 2 (Flipped)
+- Content on left, Deep brown accent color block on right. Same structure as Duo 1:
+  - Eyebrow: SUSTAINED & SMOOTH
+  - Headline: Enjoy richness, with or without the caffeine.
+  - Product 1 line: Sumatran Dark Forest Blend: Wild Harvested, Dark Roast, low acidity.
+  - Product 2 line: Decaf Midnight Velvet: Swiss Water Process, Chemical-Free, Caramel notes.
+  - Meta: Ethical Sourcing · Clean Decaffeination
+  - CTA Button: DISCOVER OUR PROCESSES
 
 ## Module 5: Active Complex Comparison
-* **Theme:** Full-width band, charcoal background, cream typography.
-* **Headline:** The roast freshness the baristas trust.
-* **Comparison Matrix:**
-  * Starbucks Roast | Same | Fresh-roast Organic Arabica
-  * Blue Bottle Single-Origin | Same | Direct-trade Volcano soil reserve
-  * Standard Decaf | Same | Swiss Water 100% chemical-free
-* **Footer:** Sourced via direct-trade, roasted fresh weekly.
-
----
+- Full-width band with charcoal background and cream type.
+- Three rows pairing a recognized prestige product on left with our matching active complex on right, separated by "Experience the same":
+  - Peet's Major Dickason's Blend | Experience the same | ASCND Sumatran Dark Forest Blend (Earthy & Dark Chocolate)
+  - Starbucks Decaf Komodo Dragon | Experience the same | ASCND Decaf Midnight Velvet (Caramel & Almond)
+  - Intelligentsia Black Cat Espresso | Experience the same | ASCND Guatemalan Antigua Reserve (Cocoa & Spiced Citrus)
+- Small substantiation footer: Our commitment to unparalleled taste notes and ethical sourcing.
 
 ## Module 6: Editorial Detail
-* **Theme:** Two-column section, sand-tinted background. Dark macro photograph on the left, copy on the right.
-* **Eyebrow:** FROM THE ROASTERY
-* **Headline:** *"Commercial coffee brands treat roasting as a shelf-life game."*
-* **Body Copy:** When beans sit in warehouse distribution chains, they lose their delicate aromatic volatiles.
-* **Underlined Link:** READ THE FRESHNESS GUIDES →
-
----
+- Two-column section, sand-tinted background. Dark macro photograph on left, content on right:
+  - Photography description: Close-up of dark roasted coffee beans being gently stirred in a cooling tray.
+  - Eyebrow: FROM THE ROASTERY
+  - Italic pull-quote headline: *"A truly dark roast reveals character, not just intensity."*
+  - Body copy: Crafting a dark roast is an art. We carefully extend the roast profile to unlock profound depths of flavor, ensuring a full-bodied experience without bitterness. Our Sumatran Dark Forest Blend, for instance, embodies this philosophy, offering a velvety texture and rich chocolate notes that linger beautifully.
+  - Underlined text link: UNDERSTAND OUR ROASTING
 
 ## Module 7: Quiz Pivot
-* **Theme:** Full-width cream section, generous vertical padding. Centered stack.
-* **Eyebrow:** MATCH YOUR ROAST PROFILE
-* **Headline:** Find the blend built for how you brew.
-* **Button CTA:** TAKE THE BREW QUIZ · 60 SECONDS
-
----
-* **Handoff Status:** Pending Human Design Team Action
+- Full-width cream section, centering stack:
+  - Eyebrow: MATCH YOUR PERFECT BREW
+  - Headline: Find the origin story built for your palate.
+  - Body: Whether you prefer bright and floral or bold and earthy, our curated selection has a coffee tailored for you. Take our quick quiz to discover your ideal match.
+  - Button: TAKE THE QUIZ · 60 SECONDS

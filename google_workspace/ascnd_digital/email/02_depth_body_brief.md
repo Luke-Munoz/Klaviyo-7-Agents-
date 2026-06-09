@@ -1,50 +1,49 @@
 ## Module 1: Authority Hero:
-- Photography description: Dramatic overhead shot of Sumatran Dark Forest Blend beans, rich and dark, spilling from a bag onto a dark wooden surface, emphasizing their deep color.
+- Photography description: Misty forest scene with coffee plants, dramatic lighting.
 - Eyebrow Line: "EDITION TWO · DEPTH & BODY"
-- Hero Headline: "70% of your coffee is water. Your flavor notes aren't surviving it."
+- Hero Headline: "70% of your brew is water. Your flavor notes aren't surviving it."
 - Ingredient deck chips: "Earthy aroma · Dark Chocolate notes · Wild Harvested · Dark Roast"
-- Dynamic Link + Meta: "SECURE THE EDITION -> $26 · 12oz bag, approx. 22 cups per bag"
+- Dynamic Link + Meta: "SECURE THE EDITION -> $26 · 12-15 cups per bag"
 
 ## Module 2: Cost-per-use Math:
-- 3-column comparison band comparison: "ASCND Coffee Co. $1.18 per cup vs Premium Cafe Brew $4.50 per cup"
-- Centered supporting line: "The true cost of coffee extends beyond the initial price. Our whole beans deliver a richer, more concentrated flavor experience, ensuring every cup is a high-value investment in taste, not just water."
+- 3-column comparison band comparison: ASCND Coffee Co. $1.73 per cup vs Cafe Americano $4.00 per cup.
+- Centered supporting line: "Experience rich, full-bodied flavor, cup after cup, without the cafe price."
 
 ## Module 3: Duo Spotlight 1:
-- 2-column spotlight layout. Deep forest green accent color on left with a bag of Sumatran Dark Forest Blend, content stacked on right.
-- Eyebrow: "DARK ROAST · BOLD & EARTHY"
-- Headline: "Sumatran Dark Forest Blend"
-- Bean 1 line: "Rich earthiness, deep dark chocolate notes, full velvety body and low acidity. Dark roasted."
-- Bean 2 line: "Ideal for a robust espresso, a strong drip, or a comforting cold brew with profound depth."
-- Meta: "WILD HARVESTED · LOW ACIDITY"
-- CTA Button: "EXPLORE SUMATRAN"
+- 2-column spotlight layout. Deep charcoal accent color on left with coffee grounds, content stacked on right.
+- Eyebrow: "RICH + EARTHY"
+- Headline: "Dark Chocolate & Velvety Body"
+- Shampoo line: "Sumatran Dark Forest Blend"
+- Conditioner line: "Dark Roast · Wild Harvested"
+- Meta: "Low acidity. Profound depth."
+- CTA Button: "EXPLORE DARK ROASTS"
 
 ## Module 4: Duo Spotlight 2 (Flipped):
-- Content on left, Velvet black accent color block on right with a bag of Decaf Midnight Velvet.
-- Eyebrow: "MEDIUM-DARK ROAST · SMOOTH & DECAF"
-- Headline: "Decaf Midnight Velvet"
-- Bean 1 line: "Decaffeinated using 100% chemical-free Swiss Water process. Rich caramel and sweet almond notes."
-- Bean 2 line: "A perfect evening brew, offering full flavor without the caffeine, excellent as a pour-over or French press."
-- Meta: "SWISS WATER PROCESS · CHEMICAL-FREE"
-- CTA Button: "DISCOVER DECAF"
+- Content on left, Warm amber accent color block on right with traditional Indonesian coffee tools.
+- Eyebrow: "BOLD + VELVETY"
+- Headline: "The Sumatran Terroir"
+- Shampoo line: "Grown in the lush volcanic soils of Sumatra"
+- Conditioner line: "Hand-processed for unique character"
+- Meta: "A profile as untamed as its origin."
+- CTA Button: "DISCOVER THE BLEND"
 
 ## Module 5: Active Complex Comparison:
 - Full-width band with charcoal background and cream type.
-- Three rows pairing a recognized coffee concept on left with our matching feature on right, separated by "Same".
-  - "Rich Body & Aroma" Same "ASCND's Dark Roast Mastery"
-  - "Sustainable Sourcing" Same "ASCND's Wild Harvested Beans"
-  - "Flavor Concentration" Same "ASCND's Whole Bean Freshness"
-- Small substantiation footer: "Our dark roasts are crafted to maximize flavor concentration, delivering a profound and satisfying coffee experience."
+- Three rows pairing a recognized prestige product on left (Standard Dark Roast) with our matching active complex on right (Dark Chocolate Notes), separated by "Same".
+- Three rows pairing a recognized prestige product on left (Conventional Blends) with our matching active complex on right (Wild Harvested), separated by "Same".
+- Three rows pairing a recognized prestige product on left (Flat Profiles) with our matching active complex on right (Full Velvety Body), separated by "Same".
+- Small substantiation footer: "Our dedication to robust flavor and sustainable practices."
 
 ## Module 6: Editorial Detail:
-- Two-column section, sand-tinted background. Dark macro photograph of dark roasted coffee beans, perhaps with a hint of oil, on left, content on right:
-- Eyebrow: "FROM THE CUPPING LAB"
-- Italic pull-quote headline: "_The art of the dark roast is in coaxing profound depth without bitterness._"
-- Body copy: "Achieving a truly exceptional dark roast is a delicate balance. At ASCND Coffee Co., our master roasters meticulously monitor each batch to unlock the deepest, most complex notes without over-roasting. The result is a coffee with a velvety body, rich chocolate undertones, and a satisfying finish that speaks to the bean's inherent quality and our roasting expertise."
-- Underlined text link: "LEARN ABOUT OUR ROASTS"
+- Two-column section, deep forest green-tinted background. Dark macro photograph on left, content on right:
+- Eyebrow: "FROM THE ROASTERY"
+- Italic pull-quote headline: "True depth in coffee is not just about roast, but about the story within each bean."
+- Body copy: "Our Sumatran Dark Forest Blend is an ode to the wild, untamed landscapes of its origin. We dark roast these exceptional beans to unlock their inherent earthiness and deep dark chocolate notes, crafting a brew with a full, velvety body and remarkably low acidity. It's an experience that grounds you."
+- Underlined text link: "LEARN ABOUT OUR ROASTING PROCESS"
 
 ## Module 7: Quiz Pivot:
 - Full-width cream section, centering stack:
-- Eyebrow: "MATCH YOUR IDEAL CUP"
-- Headline: "Find the roast built for what your palate craves."
-- Body: "From the bold intensity of a dark roast to the subtle nuances of a medium, our diverse selection ensures a perfect match for every preference. Let us guide you to your next favorite brew."
-- Button: "TAKE THE COFFEE QUIZ · 60 SECONDS"
+- Eyebrow: "MATCH YOUR IDEAL BREW"
+- Headline: "Find the profile built for what your palate desires."
+- Body: "Whether you seek bright acidity, deep chocolate, or a smooth decaf, our curated selection has a coffee for every preference. Let us guide you to your next favorite cup."
+- Button: "TAKE THE COFFEE PROFILE QUIZ · 60 SECONDS"

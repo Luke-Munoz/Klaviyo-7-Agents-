@@ -56,6 +56,7 @@ export const loginWithGoogle = async (useMock = false) => {
   // Request full Drive and Documents scope so the user doesn't have to deal with manual tokens
   provider.addScope('https://www.googleapis.com/auth/drive');
   provider.addScope('https://www.googleapis.com/auth/documents');
+  provider.addScope('https://www.googleapis.com/auth/tasks');
   
   try {
     const result = await signInWithPopup(auth, provider);
